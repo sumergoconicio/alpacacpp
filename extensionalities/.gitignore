@@ -1,0 +1,18 @@
+/dev
+/notes
+/sandbox
+.env
+.env.*
+!.env.example
+.envrc
+/secrets/
+.DS_Store
+
+# C++ / CMake / Python local artifacts
+/build
+/build-*
+/.venv/
+/.pytest_cache/
+__pycache__/
+*.pyc
+compile_commands.json

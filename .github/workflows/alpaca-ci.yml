@@ -1,0 +1,99 @@
+name: Alpaca downstream CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alpaca-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.detect.outputs.run }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: detect
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+        run: python3 -B extensionalities/scripts/ci.py changes
+
+  workflows:
+    name: Workflow validation
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -B extensionalities/scripts/ci.py workflows
+
+  python-tests:
+    name: Python sync and CI tests
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest discover -s extensionalities/tests -v
+
+  cpp-smoke:
+    name: C++ build and smoke test
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+      - run: python3 -B extensionalities/scripts/ci.py cpp-smoke
+
+  gate:
+    name: Alpaca downstream gate
+    if: always()
+    needs: [changes, workflows, python-tests, cpp-smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require every applicable downstream job
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          REQUIRED: ${{ needs.changes.outputs.run }}
+          WORKFLOWS: ${{ needs.workflows.result }}
+          PYTHON_TESTS: ${{ needs.python-tests.result }}
+          CPP_SMOKE: ${{ needs.cpp-smoke.result }}
+        run: |
+          python3 - <<'PY'
+          import os
+          assert os.environ["CHANGES"] == "success", "Change detection failed"
+          required = os.environ["REQUIRED"]
+          assert required in ("true", "false"), "Missing change-detection result"
+          expected = "success" if required == "true" else "skipped"
+          assert os.environ["WORKFLOWS"] == expected, "Workflow validation did not pass"
+          assert os.environ["PYTHON_TESTS"] == expected, "Python sync tests did not pass"
+          assert os.environ["CPP_SMOKE"] == expected, "C++ build/smoke test did not pass"
+          PY

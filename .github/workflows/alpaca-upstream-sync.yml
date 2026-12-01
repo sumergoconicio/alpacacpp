@@ -1,0 +1,34 @@
+name: Alpaca upstream sync
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+# Repository-scoped tokens are supplied only to the trusted publishing/approval step.
+permissions:
+  contents: read
+
+concurrency:
+  group: alpaca-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'sumergoconicio/alpacacpp'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the authoritative upstream branch
+        run: git fetch --no-tags https://github.com/ggml-org/llama.cpp.git master
+      - name: Plan, publish, approve, and merge an upstream-sync PR
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
+          GH_APPROVER_TOKEN: ${{ secrets.UPSTREAM_SYNC_APPROVER_TOKEN }}
+          GH_HOST: github.com
+        run: python3 -B extensionalities/scripts/upstream_sync.py automate --base HEAD --upstream FETCH_HEAD

@@ -1,0 +1,55 @@
+# File: extensionalities/CMakeLists.txt
+# Purpose: Standalone downstream CMake project for Alpaca.cpp extensions.
+#          Consumes upstream ggml-org/llama.cpp via add_subdirectory(... EXCLUDE_FROM_ALL)
+#          with zero edits to upstream root or source CMake files.
+
+cmake_minimum_required(VERSION 3.18)
+project(alpacacpp LANGUAGES C CXX)
+
+get_filename_component(ALPACA_UPSTREAM_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+
+# Disable unneeded upstream extras by default unless explicitly overridden by the caller.
+set(LLAMA_BUILD_TESTS    OFF CACHE BOOL "llama: build tests")
+set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "llama: build examples")
+set(LLAMA_BUILD_SERVER   OFF CACHE BOOL "llama: build server example")
+set(LLAMA_BUILD_TOOLS    OFF CACHE BOOL "llama: build tools")
+set(LLAMA_BUILD_COMMON   OFF CACHE BOOL "llama: build common utils library")
+set(LLAMA_BUILD_APP      OFF CACHE BOOL "llama: build unified app")
+set(LLAMA_CURL           OFF CACHE BOOL "llama: use libcurl")
+set(LLAMA_OPENSSL        OFF CACHE BOOL "llama: use openssl")
+set(LLAMA_TOOLS_INSTALL  OFF CACHE BOOL "llama: install tools")
+set(LLAMA_TESTS_INSTALL  OFF CACHE BOOL "llama: install tests")
+
+find_package(Threads REQUIRED)
+
+add_subdirectory(
+    "${ALPACA_UPSTREAM_ROOT}"
+    "${CMAKE_CURRENT_BINARY_DIR}/upstream-llama.cpp"
+    EXCLUDE_FROM_ALL
+)
+
+add_subdirectory(src/clairic-head)
+
+enable_testing()
+
+add_executable(alpaca-smoke-test
+    tests/alpaca_smoke_test.cpp
+)
+target_include_directories(alpaca-smoke-test
+    PRIVATE
+        "${ALPACA_UPSTREAM_ROOT}/src"
+)
+target_link_libraries(alpaca-smoke-test
+    PRIVATE
+        llama
+        clairic-head
+        alpaca-llama-bridge
+        Threads::Threads
+)
+target_compile_features(alpaca-smoke-test PRIVATE cxx_std_17)
+
+add_test(NAME alpaca-smoke-test COMMAND alpaca-smoke-test)
