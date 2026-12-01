@@ -74,6 +74,19 @@ python3 -B extensionalities/scripts/ci.py workflows
 python3 -B extensionalities/scripts/ci.py cpp-smoke
 ```
 
+### Exporting the Clairic Flash head GGUF
+
+Export `clair_head.safetensors` and `clair_head_config.json` into standalone FP32 and mixed Q8_0/FP32 companion GGUFs plus SHA-256 manifests using the repository's own `gguf-py` (requires `numpy` and `safetensors`, no PyTorch):
+
+```bash
+python3 extensionalities/scripts/export_clairic_head_gguf.py \
+  --source-dir /path/to/Cloudflare/clairic-flash \
+  --output-dir /path/to/output \
+  --quant both
+```
+
+Pass `--quant f32` or `--quant q8_0` to emit one profile, `--source-revision <sha>` to override `MODEL-SOURCE.json`, or `--write-prewrite-digests` to also write `prewrite_q8_digests.json`.
+
 ## Weekly upstream sync
 
 - **Workflow**: `.github/workflows/alpaca-upstream-sync.yml`
