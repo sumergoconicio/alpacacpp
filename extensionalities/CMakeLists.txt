@@ -49,6 +49,7 @@ set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "llama: build examples")
 set(LLAMA_BUILD_SERVER   OFF CACHE BOOL "llama: build server example")
 set(LLAMA_BUILD_TOOLS    OFF CACHE BOOL "llama: build tools")
 set(LLAMA_BUILD_COMMON   OFF CACHE BOOL "llama: build common utils library")
+set(LLAMA_BUILD_MTMD     ON  CACHE BOOL "llama: build tools/mtmd library standalone")
 set(LLAMA_BUILD_APP      OFF CACHE BOOL "llama: build unified app")
 set(LLAMA_CURL           OFF CACHE BOOL "llama: use libcurl")
 set(LLAMA_OPENSSL        OFF CACHE BOOL "llama: use openssl")
@@ -64,6 +65,7 @@ add_subdirectory(
 )
 
 add_subdirectory(src/clairic-head)
+add_subdirectory(src/clairvoyance-2b-decisions)
 
 enable_testing()
 
@@ -89,3 +91,4 @@ target_compile_definitions(alpaca-smoke-test
 target_compile_features(alpaca-smoke-test PRIVATE cxx_std_17)
 
 add_test(NAME alpaca-smoke-test COMMAND alpaca-smoke-test)
+add_test(NAME clairvoyance-2b-decisions-test COMMAND clairvoyance-2b-decisions-test)

@@ -162,11 +162,14 @@ def _build_and_smoke(flavor, build_subdir):
         "alpaca-smoke-test",
         "alpaca-clairic-head",
         "alpaca-clairic-live",
+        "clairvoyance-2b-decisions-test",
+        "clairvoyance-2b-decisions",
         "-j",
         jobs,
         timeout=1200,
     )
     run(str(build_dir / "bin" / "alpaca-smoke-test"), timeout=60)
+    run(str(build_dir / "bin" / "clairvoyance-2b-decisions-test"), timeout=60)
 
 
 def cpp_smoke():
