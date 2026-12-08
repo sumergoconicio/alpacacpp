@@ -473,6 +473,7 @@ def create_and_push_bonsai_commit(root, repository, candidate, branch, token):
         candidate["base"],
         "-m",
         message,
+        env=core.commit_identity_env(),
     ).decode().strip()
     raw_meta = core.git(root, "rev-list", "--parents", "-n", "1", commit_sha).decode().strip().split()
     if raw_meta != [commit_sha, candidate["base"]]:

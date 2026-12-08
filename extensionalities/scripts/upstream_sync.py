@@ -37,6 +37,8 @@ PROTECTED_FILES = (".github/README.md",)
 SYNC_BRANCH_PREFIX = "automation/upstream-sync/"
 ALL_SYNC_BRANCH_PREFIXES = ("automation/upstream-sync/", "automation/bonsai-sync/")
 WORKFLOW_PREFIX = b".github/workflows/"
+DEFAULT_COMMIT_NAME = "github-actions[bot]"
+DEFAULT_COMMIT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
 
 
 class SyncError(RuntimeError):
@@ -459,6 +461,20 @@ def verify_existing_branch_commit(repository, ref_obj, candidate):
     return verify_commit_matches_candidate(repository, obj.get("sha"), candidate)
 
 
+def commit_identity_env():
+    """Return an environment mapping with fallback Git author/committer identity for CI runners."""
+    env = dict(os.environ)
+    if not env.get("GIT_AUTHOR_NAME"):
+        env["GIT_AUTHOR_NAME"] = DEFAULT_COMMIT_NAME
+    if not env.get("GIT_AUTHOR_EMAIL"):
+        env["GIT_AUTHOR_EMAIL"] = DEFAULT_COMMIT_EMAIL
+    if not env.get("GIT_COMMITTER_NAME"):
+        env["GIT_COMMITTER_NAME"] = env["GIT_AUTHOR_NAME"]
+    if not env.get("GIT_COMMITTER_EMAIL"):
+        env["GIT_COMMITTER_EMAIL"] = env["GIT_AUTHOR_EMAIL"]
+    return env
+
+
 def create_and_push_commit(root, repository, candidate, branch, token):
     """Create a local verified merge commit and push it cleanly via temporary GIT_ASKPASS.
 
@@ -486,6 +502,7 @@ def create_and_push_commit(root, repository, candidate, branch, token):
         candidate["upstream"],
         "-m",
         message,
+        env=commit_identity_env(),
     ).decode().strip()
     if not re.fullmatch(r"[0-9a-f]{40}", commit_sha):
         raise SyncError("Failed to create local sync merge commit")
