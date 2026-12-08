@@ -686,6 +686,57 @@ class AutoApprovalAndAutomateTests(unittest.TestCase):
         self.assertEqual(outcome["pr_number"], 17)
         mock_push.assert_not_called()
 
+    def test_create_and_push_commit_uses_fallback_identity_without_git_config(self):
+        """Verify `create_and_push_commit` succeeds on CI runners lacking Git user.name/email."""
+        with tempfile.TemporaryDirectory(prefix="alpaca-ident-") as tmp:
+            repo = Path(tmp)
+            _init_extensionality_repo(repo)
+            _git(repo, "checkout", "upstream")
+            _write_files(repo, {"src/core.cpp": "int core_v1() { return 1; }\n"})
+            u1 = _commit_all(repo, "upstream: v1")
+            _git(repo, "checkout", "main")
+            candidate = upstream_sync.plan(repo, "main", u1)
+
+            _git(repo, "config", "--unset", "user.name")
+            _git(repo, "config", "--unset", "user.email")
+
+            real_git = upstream_sync.git
+            pushed = []
+
+            def intercept_git(root, *args, **kwargs):
+                if args and args[0] == "push":
+                    pushed.append(args)
+                    return b""
+                return real_git(root, *args, **kwargs)
+
+            clean_env = {
+                k: v for k, v in os.environ.items()
+                if k not in (
+                    "GIT_AUTHOR_NAME",
+                    "GIT_AUTHOR_EMAIL",
+                    "GIT_COMMITTER_NAME",
+                    "GIT_COMMITTER_EMAIL",
+                )
+            }
+            clean_env["GIT_CONFIG_GLOBAL"] = os.devnull
+            clean_env["GIT_CONFIG_NOSYSTEM"] = "1"
+
+            with mock.patch.dict(os.environ, clean_env, clear=True), \
+                 mock.patch.object(upstream_sync, "git", side_effect=intercept_git):
+                sha = upstream_sync.create_and_push_commit(
+                    repo,
+                    upstream_sync.REPOSITORY,
+                    candidate,
+                    "automation/upstream-sync/test",
+                    "fake-token",
+                )
+
+            ident = _git(repo, "show", "-s", "--format=%an <%ae>|%cn <%ce>", sha)
+            expected = f"{upstream_sync.DEFAULT_COMMIT_NAME} <{upstream_sync.DEFAULT_COMMIT_EMAIL}>"
+            self.assertEqual(ident, f"{expected}|{expected}")
+            self.assertEqual(len(pushed), 1)
+            self.assertIn(f"{sha}:refs/heads/automation/upstream-sync/test", pushed[0])
+
 
 if __name__ == "__main__":
     unittest.main()
