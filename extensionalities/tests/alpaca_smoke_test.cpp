@@ -53,12 +53,17 @@ bool test_upstream_llama_api() {
     auto * fn_process    = &llama_process;
     auto * fn_set_embd   = &llama_set_embeddings;
     auto * fn_get_embd   = &llama_get_embeddings_ith;
+#if !defined(ALPACA_HAS_EMBEDDINGS_NEXTN) || ALPACA_HAS_EMBEDDINGS_NEXTN
     auto * fn_set_nextn  = &llama_set_embeddings_nextn;
     auto * fn_get_nextn  = &llama_get_embeddings_nextn_ith;
+    const bool nextn_ok  = (fn_set_nextn != nullptr && fn_get_nextn != nullptr);
+#else
+    const bool nextn_ok  = true;
+#endif
 
     if (!fn_batch_init || !fn_batch_add || !fn_batch_embd || !fn_batch_pos ||
         !fn_batch_free || !fn_process || !fn_set_embd || !fn_get_embd ||
-        !fn_set_nextn || !fn_get_nextn) {
+        !nextn_ok) {
         std::cerr << "FAIL: missing upstream llama.cpp API symbol\n";
         return false;
     }
@@ -79,16 +84,36 @@ bool test_upstream_llama_api() {
         return false;
     }
 
-    // Exercise llama_batch_ext APIs using the context-free test constructor.
-    llama_batch_ext * batch = new llama_batch_ext(
-        /*n_tokens_max=*/8,
-        /*n_embd_inp=*/32,
-        /*n_embd_inp_enc=*/0,
-        /*n_seq_max=*/1,
-        /*mem=*/nullptr,
-        /*n_vocab=*/128,
-        /*n_pos_per_embd=*/1
-    );
+    // Exercise llama_batch_ext APIs using a dependent template lambda so C++17
+    // `if constexpr` instantiates only the matching 7-arg (upstream) or 8-arg (Bonsai) constructor.
+    auto make_batch = [](auto ptr) {
+        using Batch = std::remove_pointer_t<decltype(ptr)>;
+        if constexpr (std::is_constructible_v<
+                Batch,
+                size_t, size_t, size_t, llama_seq_id, llama_memory_i *, llama_token, size_t>) {
+            return new Batch(
+                /*n_tokens_max=*/8,
+                /*n_embd_inp=*/32,
+                /*n_embd_inp_enc=*/0,
+                /*n_seq_max=*/1,
+                /*mem=*/nullptr,
+                /*n_vocab=*/128,
+                /*n_pos_per_embd=*/1
+            );
+        } else {
+            return new Batch(
+                /*n_tokens_max=*/8,
+                /*n_embd_inp=*/32,
+                /*n_embd_inp_enc=*/0,
+                /*n_embd_state=*/0,
+                /*n_seq_max=*/1,
+                /*mem=*/nullptr,
+                /*n_vocab=*/128,
+                /*n_pos_per_embd=*/1
+            );
+        }
+    };
+    llama_batch_ext * batch = make_batch(static_cast<llama_batch_ext *>(nullptr));
     const int32_t idx = llama_batch_ext_add_token(batch, 0, 42);
     const llama_pos pos = 7;
     const bool pos_ok = llama_batch_ext_set_pos(batch, idx, &pos);
@@ -252,6 +277,27 @@ bool test_clairic_head_api() {
     return true;
 }
 
+#if defined(ALPACA_FLAVOR_BONSAI) && ALPACA_FLAVOR_BONSAI
+/**
+ * Verify PrismML Bonsai specialized ternary/2-bit ggml quantization enums and
+ * type trait registration (`GGML_TYPE_PQ2_0`, `GGML_TYPE_PTQ1_0`) when compiled
+ * with `-DALPACA_FLAVOR=bonsai`.
+ */
+bool test_bonsai_quant_types() {
+    const char * pq2_name  = ggml_type_name(GGML_TYPE_PQ2_0);
+    const char * ptq1_name = ggml_type_name(GGML_TYPE_PTQ1_0);
+    const size_t pq2_blck  = ggml_blck_size(GGML_TYPE_PQ2_0);
+    const size_t ptq1_blck = ggml_blck_size(GGML_TYPE_PTQ1_0);
+    if (!pq2_name || std::string(pq2_name).empty() ||
+        !ptq1_name || std::string(ptq1_name).empty() ||
+        pq2_blck == 0 || ptq1_blck == 0) {
+        std::cerr << "FAIL: Bonsai PQ2_0 / PTQ1_0 type traits missing\n";
+        return false;
+    }
+    return true;
+}
+#endif
+
 } // namespace
 
 /**
@@ -270,6 +316,13 @@ int main() {
     if (!test_clairic_head_api()) {
         return 1;
     }
-    std::cout << "PASS: alpaca-smoke-test (upstream llama API, alpaca_llama_bridge, ggml_mul_mat [4,32], clairic_head API)\n";
+#if defined(ALPACA_FLAVOR_BONSAI) && ALPACA_FLAVOR_BONSAI
+    if (!test_bonsai_quant_types()) {
+        return 1;
+    }
+    std::cout << "PASS: alpaca-smoke-test [flavor=bonsai] (PrismML PQ2_0/PTQ1_0, llama API, alpaca_llama_bridge, ggml_mul_mat [4,32], clairic_head API)\n";
+#else
+    std::cout << "PASS: alpaca-smoke-test [flavor=upstream] (upstream llama API, alpaca_llama_bridge, ggml_mul_mat [4,32], clairic_head API)\n";
+#endif
     return 0;
 }

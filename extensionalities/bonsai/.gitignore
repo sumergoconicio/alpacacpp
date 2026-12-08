@@ -1,0 +1,4 @@
+# Track every file inside the deterministic PrismML overlay verbatim,
+# overriding upstream root extension globs (such as *.bat or vocab *.gguf).
+!overlay/
+!overlay/**

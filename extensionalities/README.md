@@ -1,25 +1,27 @@
 # Alpaca.cpp (`extensionalities/`)
 
-**Alpaca.cpp** is a standalone private extensionality fork of [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) that keeps downstream native C++/ggml extensions isolated under `extensionalities/` while tracking upstream `llama.cpp` weekly with zero edits to upstream core files.
+**Alpaca.cpp** (`sumergoconicio/alpacacpp`) is a private extensionality fork of [`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp) and [`PrismML-Eng/llama.cpp`](https://github.com/PrismML-Eng/llama.cpp). It hosts native C++ and ggml extensions inside `extensionalities/` while syncing both upstream engines weekly without modifying root `llama.cpp` files.
 
 ## Ownership and boundaries
 
 | Property | Value |
 | --- | --- |
-| Upstream repository | `ggml-org/llama.cpp` |
-| Upstream branch | `master` |
-| Initial upstream commit | `94be107ac2f2069d8751950487fa7c117242111f` |
-| Downstream repository | `sumergoconicio/alpacacpp` (standalone private repository) |
-| Downstream default branch | `main` |
+| Primary root upstream (`-DALPACA_FLAVOR=upstream`) | `ggml-org/llama.cpp` (`master`, seeded at `94be107ac2f2`) |
+| Bonsai overlay upstream (`-DALPACA_FLAVOR=bonsai`) | `PrismML-Eng/llama.cpp` (`prism`, seeded at `43f31f400c66` under `extensionalities/bonsai/`) |
+| Downstream repository | `sumergoconicio/alpacacpp` (`main`) |
 | Extension root | `extensionalities/` |
-| Downstream-owned exceptions outside `extensionalities/` | `.github/workflows/` and `.github/README.md` only |
-| Upstream root/core edits | None (root `.gitignore`, root `CMakeLists.txt`, `include/`, `src/`, `ggml/`, `tools/`, `README.md`, and `AGENTS.md` remain untouched) |
+| Protected files outside `extensionalities/` | `.github/workflows/` and `.github/README.md` only |
+| Upstream root and core edits | None (`CMakeLists.txt`, `include/`, `src/`, `ggml/`, `common/`, `tools/`, `README.md`, and `AGENTS.md` stay untouched) |
 
-All custom source code (`src/clairic-head/`), CMake definitions (`CMakeLists.txt`), C++ and Python tests (`tests/`), automation helpers (`scripts/`), documentation (`docs/`), and local ignore rules (`.gitignore`) live inside `extensionalities/`.
+All custom source code (`src/clairic-head/`), Bonsai overlay deltas (`bonsai/`), CMake rules (`CMakeLists.txt`), tests (`tests/`), scripts (`scripts/`), and docs (`docs/`) stay inside `extensionalities/`.
 
-## Fresh clone setup (local-only private directories)
+## Quickstart
 
-Private planning, notes, and scratch directories are ignored by `extensionalities/.gitignore` and are not tracked in Git. Recreate them after cloning:
+Run all commands from the repository root with a full Git clone (`fetch-depth: 0` when cloning in CI).
+
+### 1. Create local-only private directories
+
+`extensionalities/.gitignore` keeps planning, notes, and scratch directories untracked. Recreate them after cloning:
 
 ```bash
 mkdir -p extensionalities/dev/PRDs \
@@ -31,14 +33,11 @@ mkdir -p extensionalities/dev/PRDs \
          extensionalities/sandbox/fixtures
 ```
 
-## Build and test
-
-Run commands from the repository root.
-
-### CPU build and smoke test
+### 2. Build and test the default `upstream` flavor (CPU)
 
 ```bash
 cmake -S extensionalities -B extensionalities/build-smoke -G Ninja \
+  -DALPACA_FLAVOR=upstream \
   -DCMAKE_BUILD_TYPE=Release \
   -DGGML_CUDA=OFF \
   -DBUILD_SHARED_LIBS=OFF
@@ -50,33 +49,69 @@ cmake --build extensionalities/build-smoke \
 ./extensionalities/build-smoke/bin/alpaca-smoke-test
 ```
 
-### NVIDIA GB10 / CUDA build (e.g., `glytchbot-2`)
+Expected output: `PASS: alpaca-smoke-test [flavor=upstream] (upstream llama API, alpaca_llama_bridge, ggml_mul_mat [4,32], clairic_head API)`.
+
+### 3. Build and test the `bonsai` flavor (`PQ2_0` / `PTQ1_0` kernels, CPU)
+
+Passing `-DALPACA_FLAVOR=bonsai` materializes and verifies the PrismML source tree offline inside `extensionalities/build-bonsai-smoke/bonsai-upstream-src`:
 
 ```bash
-cmake -S extensionalities -B extensionalities/build-cuda -G Ninja \
+cmake -S extensionalities -B extensionalities/build-bonsai-smoke -G Ninja \
+  -DALPACA_FLAVOR=bonsai \
   -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES=121a \
+  -DGGML_CUDA=OFF \
   -DBUILD_SHARED_LIBS=OFF
 
-cmake --build extensionalities/build-cuda \
+cmake --build extensionalities/build-bonsai-smoke \
   --target alpaca-smoke-test alpaca-clairic-head alpaca-clairic-live \
   -j "$(nproc)"
 
-./extensionalities/build-cuda/bin/alpaca-smoke-test
+./extensionalities/build-bonsai-smoke/bin/alpaca-smoke-test
 ```
 
-### Automation and workflow checks
+Expected output: `PASS: alpaca-smoke-test [flavor=bonsai] (PrismML PQ2_0/PTQ1_0, llama API, alpaca_llama_bridge, ggml_mul_mat [4,32], clairic_head API)`.
+
+## Usage
+
+### NVIDIA GB10 / CUDA builds (such as `glytchbot-1` and `glytchbot-2`)
+
+Add `-DGGML_CUDA=ON -DGGML_CUDA_NO_VMM=ON -DCMAKE_CUDA_ARCHITECTURES=121a`. Pass `-DLLAMA_BUILD_COMMON=ON -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON` to build `llama-cli`, `llama-mtmd-cli`, and `llama-server` alongside the Clairic binaries:
+
+```bash
+cmake -S extensionalities -B extensionalities/build-bonsai-cuda -G Ninja \
+  -DALPACA_FLAVOR=bonsai \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DGGML_CUDA=ON \
+  -DGGML_CUDA_NO_VMM=ON \
+  -DCMAKE_CUDA_ARCHITECTURES=121a \
+  -DBUILD_SHARED_LIBS=OFF \
+  -DLLAMA_BUILD_COMMON=ON \
+  -DLLAMA_BUILD_TOOLS=ON \
+  -DLLAMA_BUILD_SERVER=ON
+
+cmake --build extensionalities/build-bonsai-cuda \
+  --target alpaca-smoke-test alpaca-clairic-head alpaca-clairic-live llama-cli llama-server llama-mtmd-cli \
+  -j 12
+```
+
+When serving `Ternary-Bonsai` with `--spec-type draft-mtp` on GB10, export `GGML_CUDA_GB10_VIRTUAL_RMS_Q8=0 GGML_CUDA_GB10_SHARED_Q8=0 GGML_CUDA_GRAPH_OPT=1` before launching `llama-server` (verified at `49.1`–`70.8 tok/s` with `100%` token parity across text, thinking, and vision; see [docs/upstream-sync.md](docs/upstream-sync.md)).
+
+For `whisper-large-v3-turbo`-class speech recognition on the `upstream` flavor, `libmtmd` natively runs `ggml-org/Qwen3-ASR-0.6B-GGUF`, `ggml-org/Qwen3-ASR-1.7B-GGUF`, `ggml-org/Voxtral-Mini-3B-2507-GGUF`, and `Nemotron-3.5-Transcribe` without a separate `whisper.cpp` fork.
+
+### Automation and full CI check
 
 ```bash
 python3 -B -m unittest discover -s extensionalities/tests -v
 python3 -B extensionalities/scripts/ci.py workflows
 python3 -B extensionalities/scripts/ci.py cpp-smoke
+python3 -B extensionalities/scripts/ci.py bonsai-smoke
+# Or run all four checks in sequence:
+python3 -B extensionalities/scripts/ci.py check
 ```
 
 ### Exporting the Clairic Flash head GGUF
 
-Export `clair_head.safetensors` and `clair_head_config.json` into standalone FP32 and mixed Q8_0/FP32 companion GGUFs plus SHA-256 manifests using the repository's own `gguf-py` (requires `numpy` and `safetensors`, no PyTorch):
+Export `clair_head.safetensors` and `clair_head_config.json` into standalone `F32` and mixed `Q8_0` GGUFs without PyTorch:
 
 ```bash
 python3 extensionalities/scripts/export_clairic_head_gguf.py \
@@ -85,30 +120,36 @@ python3 extensionalities/scripts/export_clairic_head_gguf.py \
   --quant both
 ```
 
-Pass `--quant f32` or `--quant q8_0` to emit one profile, `--source-revision <sha>` to override `MODEL-SOURCE.json`, or `--write-prewrite-digests` to also write `prewrite_q8_digests.json`.
+## Dual weekly upstream syncs
 
-## Weekly upstream sync
+`alpacacpp` runs two non-overlapping weekly sync workflows in the `alpaca-auto-sync` concurrency group. Read the [dual-upstream sync architecture and runbook](docs/upstream-sync.md) for commit ancestry invariants, dry-run commands, and recovery steps.
 
-- **Workflow**: `.github/workflows/alpaca-upstream-sync.yml`
-- **Schedule**: Weekly on Monday at `03:17 UTC` (`cron: '17 3 * * 1'`), plus manual `workflow_dispatch`.
-- **Planner**: `extensionalities/scripts/upstream_sync.py` builds a candidate tree directly from upstream `ggml-org/llama.cpp@master`, overlays exact `extensionalities/`, `.github/workflows/`, and `.github/README.md` objects from `main`, verifies non-protected upstream parity and ancestor continuity, reports any upstream `.github/workflows/` changes in the PR body, pushes a merge commit (`parents=[main, upstream]`), opens one PR, waits for `Alpaca downstream gate` and all checks to succeed, approves with a distinct reviewer identity, and merges under branch protection.
+| Workflow | Schedule | Upstream branch | Commit shape and scope |
+| --- | --- | --- | --- |
+| `.github/workflows/alpaca-upstream-sync.yml` | Monday `03:17 UTC` | `ggml-org/llama.cpp@master` | Two-parent merge commit `[main, ggml]`; updates root `llama.cpp` while preserving `extensionalities/` (including `bonsai/`), `.github/workflows/`, and `.github/README.md`. |
+| `.github/workflows/alpaca-bonsai-sync.yml` | Monday `04:17 UTC` | `PrismML-Eng/llama.cpp@prism` | Single-parent commit `[main]`; updates `extensionalities/bonsai/` only against the shared `ggml_merge_base` commit in `.git`. |
 
 ### One-time GitHub activation checklist
 
-Complete these settings once in `sumergoconicio/alpacacpp` repository settings:
+Configure these settings once in `sumergoconicio/alpacacpp`:
 
-1. **Enable GitHub Actions** for the private repository and confirm merge commits are allowed (`allow_merge_commit: true`).
+1. **Enable GitHub Actions** and confirm merge commits remain enabled (`allow_merge_commit: true`).
 2. **Protect `main`** with:
-   - Require a pull request before merging with **1 approving review**.
-   - Require status checks to pass before merging with **strict** up-to-date branches required and **`Alpaca downstream gate`** as a required check.
+   - Pull request required before merging with **1 approving review**.
+   - Strict status checks requiring **`Alpaca downstream gate`** (`workflows`, `python-tests`, `cpp-smoke`, and `bonsai-smoke`).
    - **Enforce for administrators** (`enforce_admins: true`).
-3. **Add repository Actions secrets** using two distinct GitHub identities:
-   - `UPSTREAM_SYNC_TOKEN`: publisher identity (Contents read/write, Pull requests read/write) allowed to push sync branches, open PRs, trigger required checks, and merge.
-   - `UPSTREAM_SYNC_APPROVER_TOKEN`: distinct reviewer identity (Pull requests read/write) used solely to submit the approving review on verified sync PRs after `Alpaca downstream gate` passes. If missing or identical to the publisher, the sync script leaves the PR open safely and reports why.
-4. **Verify activation** by running an authorized manual `workflow_dispatch` on `Alpaca upstream sync` from `main`.
+3. **Add repository Actions secrets** from two distinct GitHub accounts:
+   - `UPSTREAM_SYNC_TOKEN`: publisher account (`Contents: read/write`, `Pull requests: read/write`) that pushes sync branches, opens PRs, and merges.
+   - `UPSTREAM_SYNC_APPROVER_TOKEN`: separate reviewer account (`Pull requests: read/write`) that approves verified sync PRs after `Alpaca downstream gate` passes.
+4. **Verify activation** by triggering manual `workflow_dispatch` runs on `Alpaca upstream sync` and `Alpaca Bonsai sync`.
 
-## Navigation
+## Docs and support
 
-- [Documentation index](docs/README.md) — architecture, Clairic Flash head integration, and sync details.
-- [Workspace agent instructions](AGENTS.md) — ChAI routes, extensionality isolation rules, and commands.
+- [Dual-upstream sync architecture and runbook](docs/upstream-sync.md) — interlock invariants, offline Bonsai materialization, and recovery guide.
+- [Documentation index](docs/README.md) — component architecture, test suite map, and Clairic head export details.
+- [Workspace agent instructions](AGENTS.md) — ChAI routing, isolation boundaries, and verified commands.
 - [Upstream llama.cpp README](../README.md) — untouched upstream documentation.
+
+## License
+
+MIT License — see [`../LICENSE`](../LICENSE).

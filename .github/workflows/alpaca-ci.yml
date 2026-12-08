@@ -57,7 +57,7 @@ jobs:
       - run: python3 -B -m unittest discover -s extensionalities/tests -v
 
   cpp-smoke:
-    name: C++ build and smoke test
+    name: C++ build and smoke test (upstream)
     needs: changes
     if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-24.04
@@ -72,10 +72,27 @@ jobs:
           sudo apt-get install -y ninja-build
       - run: python3 -B extensionalities/scripts/ci.py cpp-smoke
 
+  bonsai-smoke:
+    name: C++ build and smoke test (bonsai)
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+      - run: python3 -B extensionalities/scripts/ci.py bonsai-smoke
+
   gate:
     name: Alpaca downstream gate
     if: always()
-    needs: [changes, workflows, python-tests, cpp-smoke]
+    needs: [changes, workflows, python-tests, cpp-smoke, bonsai-smoke]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -86,6 +103,7 @@ jobs:
           WORKFLOWS: ${{ needs.workflows.result }}
           PYTHON_TESTS: ${{ needs.python-tests.result }}
           CPP_SMOKE: ${{ needs.cpp-smoke.result }}
+          BONSAI_SMOKE: ${{ needs.bonsai-smoke.result }}
         run: |
           python3 - <<'PY'
           import os
@@ -95,5 +113,6 @@ jobs:
           expected = "success" if required == "true" else "skipped"
           assert os.environ["WORKFLOWS"] == expected, "Workflow validation did not pass"
           assert os.environ["PYTHON_TESTS"] == expected, "Python sync tests did not pass"
-          assert os.environ["CPP_SMOKE"] == expected, "C++ build/smoke test did not pass"
+          assert os.environ["CPP_SMOKE"] == expected, "Upstream C++ build/smoke test did not pass"
+          assert os.environ["BONSAI_SMOKE"] == expected, "Bonsai C++ build/smoke test did not pass"
           PY

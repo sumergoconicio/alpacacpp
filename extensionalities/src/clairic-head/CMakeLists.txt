@@ -60,4 +60,8 @@ target_link_libraries(alpaca-clairic-live
         alpaca-llama-bridge
         Threads::Threads
 )
+target_compile_definitions(alpaca-clairic-live
+    PRIVATE
+        ALPACA_HAS_EMBEDDINGS_NEXTN=${ALPACA_HAS_EMBEDDINGS_NEXTN}
+)
 target_compile_features(alpaca-clairic-live PRIVATE cxx_std_17)

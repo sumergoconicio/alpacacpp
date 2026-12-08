@@ -547,7 +547,15 @@ int main(int argc, char ** argv) {
     if (extract_mode == "embeddings") {
         llama_set_embeddings(ctx, true);
     } else {
+#if defined(ALPACA_HAS_EMBEDDINGS_NEXTN) && ALPACA_HAS_EMBEDDINGS_NEXTN
         llama_set_embeddings_nextn(ctx, true, /*masked=*/false);
+#else
+        std::cerr << "Error: --extract-mode nextn is not supported by this llama.cpp flavor; use --extract-mode embeddings\n";
+        llama_free(ctx);
+        llama_model_free(model);
+        llama_backend_free();
+        return 2;
+#endif
     }
     const double ctx_init_ms = std::chrono::duration<double, std::milli>(
         std::chrono::steady_clock::now() - t_ctx_0
@@ -599,9 +607,14 @@ int main(int argc, char ** argv) {
     // Copy out exact [seq_len, n_embd] FP32 hidden states in row order 0..seq_len-1
     std::vector<float> hidden_states(static_cast<size_t>(fixture_seq_len * n_embd));
     for (int64_t i = 0; i < fixture_seq_len; ++i) {
-        const float * row = (extract_mode == "embeddings")
-            ? llama_get_embeddings_ith(ctx, static_cast<int32_t>(i))
-            : llama_get_embeddings_nextn_ith(ctx, static_cast<int32_t>(i));
+        const float * row = nullptr;
+        if (extract_mode == "embeddings") {
+            row = llama_get_embeddings_ith(ctx, static_cast<int32_t>(i));
+        } else {
+#if defined(ALPACA_HAS_EMBEDDINGS_NEXTN) && ALPACA_HAS_EMBEDDINGS_NEXTN
+            row = llama_get_embeddings_nextn_ith(ctx, static_cast<int32_t>(i));
+#endif
+        }
         if (!row) {
             std::cerr << "Null hidden state row at i=" << i << " (extract_mode=" << extract_mode << ")\n";
             llama_batch_ext_free(batch);

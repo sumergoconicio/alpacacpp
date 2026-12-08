@@ -35,6 +35,7 @@ WORKFLOW = "Alpaca downstream CI"
 PROTECTED = ("extensionalities", ".github/workflows")
 PROTECTED_FILES = (".github/README.md",)
 SYNC_BRANCH_PREFIX = "automation/upstream-sync/"
+ALL_SYNC_BRANCH_PREFIXES = ("automation/upstream-sync/", "automation/bonsai-sync/")
 WORKFLOW_PREFIX = b".github/workflows/"
 
 
@@ -843,7 +844,7 @@ def automate(root, base, upstream, wait_seconds=2400, poll_interval=15):
     open_prs = _flatten_pages(api(repository, f"pulls?{query}", paginate=True))
     open_sync_prs = [
         pr for pr in open_prs
-        if pr.get("head", {}).get("ref", "").startswith(SYNC_BRANCH_PREFIX)
+        if pr.get("head", {}).get("ref", "").startswith(ALL_SYNC_BRANCH_PREFIXES)
     ]
     matching_pr = None
     for pr in open_sync_prs:

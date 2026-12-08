@@ -1,0 +1,2174 @@
+{
+  "schema": "alpaca.bonsai-overlay/v1",
+  "upstream_repo": "PrismML-Eng/llama.cpp",
+  "upstream_branch": "prism",
+  "prism_commit": "43f31f400c66dd44ce52a044119db77c271fed06",
+  "prism_tree": "3c816bd84a96b8da23573a50a70082decabd1bf9",
+  "ggml_merge_base": "d854d98bae598388ecea1ed84396587e5edc326d",
+  "ggml_merge_base_tree": "a310acdb5ad80bbf04342ad8790742a1d102a4a2",
+  "overlay_file_count": 360,
+  "deleted_file_count": 0,
+  "deleted_paths": [],
+  "files": [
+    {
+      "path": ".github/actions/windows-setup-cuda/action.yml",
+      "overlay_path": ".github/actions/windows-setup-cuda/action.yml",
+      "mode": "100644",
+      "oid": "fe05c29ad1c88bb7f59d687d23c2e25579ea5941"
+    },
+    {
+      "path": ".github/workflows/behavior-check.yml",
+      "overlay_path": ".github/workflows/behavior-check.yml",
+      "mode": "100644",
+      "oid": "2357a4e0c67ef0d07a28a7344cd21275323a7cf2"
+    },
+    {
+      "path": ".github/workflows/build-android.yml",
+      "overlay_path": ".github/workflows/build-android.yml",
+      "mode": "100644",
+      "oid": "968928ba0f7c2ff478fb9d74733f182324350c30"
+    },
+    {
+      "path": ".github/workflows/build-cpu.yml",
+      "overlay_path": ".github/workflows/build-cpu.yml",
+      "mode": "100644",
+      "oid": "fac372b3450e87e805981c7dbaa32154667ae0fa"
+    },
+    {
+      "path": ".github/workflows/release-prism.yml",
+      "overlay_path": ".github/workflows/release-prism.yml",
+      "mode": "100644",
+      "oid": "ebfeb425de3224cce555622c8ebe9bfd124a8890"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "overlay_path": ".github/workflows/release.yml",
+      "mode": "100644",
+      "oid": "71b3ccef69f1767044a872689b991e87c56dc2eb"
+    },
+    {
+      "path": ".github/workflows/server.yml",
+      "overlay_path": ".github/workflows/server.yml",
+      "mode": "100644",
+      "oid": "e1a5b0510340ac758797c39f06feb0d7ab81d9e7"
+    },
+    {
+      "path": "AGENTS.md",
+      "overlay_path": "AGENTS.md",
+      "mode": "100644",
+      "oid": "475c9def4138ff8d2948332f9c8bb92b0bfc8398"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "overlay_path": "CMakeLists.txt",
+      "mode": "100644",
+      "oid": "3206841051e6b5bfe9e8d2024ca5de7f8f80be4d"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "overlay_path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "oid": "0fe85957898976bbe5e056e14974c58bdb476f90"
+    },
+    {
+      "path": "README.md",
+      "overlay_path": "README.md",
+      "mode": "100644",
+      "oid": "88ab57907b9b79d4293afa1456d1821be35b2174"
+    },
+    {
+      "path": "common/CMakeLists.txt",
+      "overlay_path": "common/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "12727663b065c4a2aa69213bb06bf787cbd7d742"
+    },
+    {
+      "path": "common/arg.cpp",
+      "overlay_path": "common/arg.cpp",
+      "mode": "100644",
+      "oid": "c3b0cbb3e305a6ccbbb51ac5c3db238331aad146"
+    },
+    {
+      "path": "common/chat.cpp",
+      "overlay_path": "common/chat.cpp",
+      "mode": "100644",
+      "oid": "12f3394984889a28918daa56968fe3ead6969ca1"
+    },
+    {
+      "path": "common/common.cpp",
+      "overlay_path": "common/common.cpp",
+      "mode": "100644",
+      "oid": "43ce2fb2e8fe8fb11d5399445b14a4e0a04841b6"
+    },
+    {
+      "path": "common/common.h",
+      "overlay_path": "common/common.h",
+      "mode": "100644",
+      "oid": "8eae0e9ce8a0d62a28d81b155c70e048502d1e41"
+    },
+    {
+      "path": "common/dspark-markov-metal.h",
+      "overlay_path": "common/dspark-markov-metal.h",
+      "mode": "100644",
+      "oid": "f14ce57202a17646e7d1f9f27ca2f4614ebc72b4"
+    },
+    {
+      "path": "common/dspark-markov-metal.mm",
+      "overlay_path": "common/dspark-markov-metal.mm",
+      "mode": "100644",
+      "oid": "41b5303d7b6192640f417bde7517e99aa8d345d6"
+    },
+    {
+      "path": "common/dspark-markov.cu",
+      "overlay_path": "common/dspark-markov.cu",
+      "mode": "100644",
+      "oid": "d24cfac50ca349e73f28a66c158f3a364cf1c755"
+    },
+    {
+      "path": "common/dspark-markov.h",
+      "overlay_path": "common/dspark-markov.h",
+      "mode": "100644",
+      "oid": "997887eeba2dd666b27abeb2902f446eba72e421"
+    },
+    {
+      "path": "common/json-schema-to-grammar.cpp",
+      "overlay_path": "common/json-schema-to-grammar.cpp",
+      "mode": "100644",
+      "oid": "ea80020c82683c4d92dc50ea50506794d4311406"
+    },
+    {
+      "path": "common/json-schema.cpp",
+      "overlay_path": "common/json-schema.cpp",
+      "mode": "100644",
+      "oid": "b41f66cc5368b9047990e53280fac9a0b2e33856"
+    },
+    {
+      "path": "common/kv-mean-center.cpp",
+      "overlay_path": "common/kv-mean-center.cpp",
+      "mode": "100644",
+      "oid": "1e821411578cd19b388bf0d2611853c039fb1df3"
+    },
+    {
+      "path": "common/kv-mean-center.h",
+      "overlay_path": "common/kv-mean-center.h",
+      "mode": "100644",
+      "oid": "3ffa56f5fdfb9436a0583ab017a382bd6c73fa7a"
+    },
+    {
+      "path": "common/ngram-cache.cpp",
+      "overlay_path": "common/ngram-cache.cpp",
+      "mode": "100644",
+      "oid": "c949b72fec5c2a9670ad918d69122862ef41ecc5"
+    },
+    {
+      "path": "common/ngram-cache.h",
+      "overlay_path": "common/ngram-cache.h",
+      "mode": "100644",
+      "oid": "0ae6736af33ee7ecb619a93c8e3e836a784f0c75"
+    },
+    {
+      "path": "common/parsers/qwen3-coder.cpp",
+      "overlay_path": "common/parsers/qwen3-coder.cpp",
+      "mode": "100644",
+      "oid": "a2f39744188f02b32fcecc6c373d5fbd66599bdd"
+    },
+    {
+      "path": "common/sampling.cpp",
+      "overlay_path": "common/sampling.cpp",
+      "mode": "100644",
+      "oid": "a34607e2eefa700c429657376bbbb21b0692c30e"
+    },
+    {
+      "path": "common/sampling.h",
+      "overlay_path": "common/sampling.h",
+      "mode": "100644",
+      "oid": "b70fd7821dcdf41b9cd67fe4222adc37db8276f5"
+    },
+    {
+      "path": "common/speculative.cpp",
+      "overlay_path": "common/speculative.cpp",
+      "mode": "100644",
+      "oid": "f20fe1daee40144950c9b61e340283510f057e5f"
+    },
+    {
+      "path": "common/speculative.h",
+      "overlay_path": "common/speculative.h",
+      "mode": "100644",
+      "oid": "db424de64305568e0d5c65f78c8adf56d6ddd38f"
+    },
+    {
+      "path": "common/unicode.cpp",
+      "overlay_path": "common/unicode.cpp",
+      "mode": "100644",
+      "oid": "f255903b935e24d5c641734157865776495e7cf5"
+    },
+    {
+      "path": "common/unicode.h",
+      "overlay_path": "common/unicode.h",
+      "mode": "100644",
+      "oid": "14c57512ace6c3c15ef665bde5fb77db24c5ff02"
+    },
+    {
+      "path": "conversion/__init__.py",
+      "overlay_path": "conversion/__init__.py",
+      "mode": "100644",
+      "oid": "fcf009065a66d98045344e1ca339d03815951d65"
+    },
+    {
+      "path": "conversion/dspark.py",
+      "overlay_path": "conversion/dspark.py",
+      "mode": "100644",
+      "oid": "7692e1cc271a6597b2d282542b3780a372f33607"
+    },
+    {
+      "path": "conversion/qwen.py",
+      "overlay_path": "conversion/qwen.py",
+      "mode": "100644",
+      "oid": "31a77a135b89bf7428331e7194b75984624cf2aa"
+    },
+    {
+      "path": "docs/backend/SYCL-RELEASE.md",
+      "overlay_path": "docs/backend/SYCL-RELEASE.md",
+      "mode": "100644",
+      "oid": "d86f31835b01468c1c47d85a545d315faa46b75f"
+    },
+    {
+      "path": "docs/backend/SYCL-bonsai.md",
+      "overlay_path": "docs/backend/SYCL-bonsai.md",
+      "mode": "100644",
+      "oid": "898b43a87d72926795797631252ffcb359d4fdc7"
+    },
+    {
+      "path": "docs/build.md",
+      "overlay_path": "docs/build.md",
+      "mode": "100644",
+      "oid": "ff653d0b34b694fe9a1320703c642b9bf6da75d3"
+    },
+    {
+      "path": "docs/development/cuda-gdn-verify.md",
+      "overlay_path": "docs/development/cuda-gdn-verify.md",
+      "mode": "100644",
+      "oid": "54bb1526b0ff46392b4ba8f97472151f18f4f1ae"
+    },
+    {
+      "path": "docs/development/hadamard-tied-output.md",
+      "overlay_path": "docs/development/hadamard-tied-output.md",
+      "mode": "100644",
+      "oid": "0b93463db4eed81eda8608d895659bd3716a9408"
+    },
+    {
+      "path": "docs/development/parsing.md",
+      "overlay_path": "docs/development/parsing.md",
+      "mode": "100644",
+      "oid": "01cdfc7fe2d542ec6834a9321df6758abcc63b58"
+    },
+    {
+      "path": "docs/kv-mean-center.md",
+      "overlay_path": "docs/kv-mean-center.md",
+      "mode": "100644",
+      "oid": "548f5e4a7598fa38f69c0fc7ea19d003a6c3ff5c"
+    },
+    {
+      "path": "docs/speculative.md",
+      "overlay_path": "docs/speculative.md",
+      "mode": "100644",
+      "oid": "a35b20eea83f6a1c68895cd40c49d2390e8a1279"
+    },
+    {
+      "path": "examples/CMakeLists.txt",
+      "overlay_path": "examples/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "f24052c8b9e859fc8c3c87a7397e14260530e5c5"
+    },
+    {
+      "path": "examples/json_schema_to_grammar.py",
+      "overlay_path": "examples/json_schema_to_grammar.py",
+      "mode": "100755",
+      "oid": "b1f0956c61b7b3e50b7b00d372b432ec289c7ab9"
+    },
+    {
+      "path": "examples/rs-rollback/CMakeLists.txt",
+      "overlay_path": "examples/rs-rollback/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "76868de83ed1bfbab1a197f19b0adc7bed3439fe"
+    },
+    {
+      "path": "examples/rs-rollback/rs-rollback-multi.cpp",
+      "overlay_path": "examples/rs-rollback/rs-rollback-multi.cpp",
+      "mode": "100644",
+      "oid": "2c810cf474520b2b2bb7fb73f7eeda0e2eefb745"
+    },
+    {
+      "path": "examples/rs-rollback/rs-rollback.cpp",
+      "overlay_path": "examples/rs-rollback/rs-rollback.cpp",
+      "mode": "100644",
+      "oid": "c03a72a69e986445741a3289478c087a1e185755"
+    },
+    {
+      "path": "examples/speculative-simple/speculative-simple.cpp",
+      "overlay_path": "examples/speculative-simple/speculative-simple.cpp",
+      "mode": "100644",
+      "oid": "b4f2216b0496bba8c5d074f6b92f30ae2eabbc98"
+    },
+    {
+      "path": "ggml/CMakeLists.txt",
+      "overlay_path": "ggml/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "be8d270db2aaf5c038d60c4d04c6ecd8cb96eca1"
+    },
+    {
+      "path": "ggml/cmake/common.cmake",
+      "overlay_path": "ggml/cmake/common.cmake",
+      "mode": "100644",
+      "oid": "a74237787d04bc66c50e859c72bc7b3c2a1a5434"
+    },
+    {
+      "path": "ggml/include/ggml-rpc.h",
+      "overlay_path": "ggml/include/ggml-rpc.h",
+      "mode": "100644",
+      "oid": "00be60f0fbc70a99a4cd448ca0778d94ffac1d00"
+    },
+    {
+      "path": "ggml/include/ggml.h",
+      "overlay_path": "ggml/include/ggml.h",
+      "mode": "100644",
+      "oid": "6d48412e4e04ebb17e53acdf1d56ba8d5ead2d2f"
+    },
+    {
+      "path": "ggml/src/CMakeLists.txt",
+      "overlay_path": "ggml/src/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "3fb842cc4912d8ec4ad1eb2d2c11847f426bcfd2"
+    },
+    {
+      "path": "ggml/src/ggml-backend-impl.h",
+      "overlay_path": "ggml/src/ggml-backend-impl.h",
+      "mode": "100644",
+      "oid": "1cb126d0b4091523e8cede75339eea6f2d95067b"
+    },
+    {
+      "path": "ggml/src/ggml-backend-meta.cpp",
+      "overlay_path": "ggml/src/ggml-backend-meta.cpp",
+      "mode": "100644",
+      "oid": "537766f245274fd8a8ee309783c672ed4fa459b3"
+    },
+    {
+      "path": "ggml/src/ggml-backend.cpp",
+      "overlay_path": "ggml/src/ggml-backend.cpp",
+      "mode": "100644",
+      "oid": "1c16500b8c0510e56c42cd7c31732274c49b9fc2"
+    },
+    {
+      "path": "ggml/src/ggml-common.h",
+      "overlay_path": "ggml/src/ggml-common.h",
+      "mode": "100644",
+      "oid": "a9f22ca9e12b11181bfb17baf82f754856deb942"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/CMakeLists.txt",
+      "overlay_path": "ggml/src/ggml-cpu/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "1286070e35954de9ed1123728b576a7ba4b8ff66"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/arch-fallback.h",
+      "overlay_path": "ggml/src/ggml-cpu/arch-fallback.h",
+      "mode": "100644",
+      "oid": "fdf75bb7c27cc1c143cb0e40469fc9e1ee50f49f"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/arch/arm/quants.c",
+      "overlay_path": "ggml/src/ggml-cpu/arch/arm/quants.c",
+      "mode": "100644",
+      "oid": "12f5cd247f8f94b879592e0342e386df502a501a"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/arch/arm/repack.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/arch/arm/repack.cpp",
+      "mode": "100644",
+      "oid": "845bb4ea16405205b4f7a7d9fe152ff9517855d4"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/arch/x86/cpu-feats.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/arch/x86/cpu-feats.cpp",
+      "mode": "100644",
+      "oid": "5a2a7836a9ce674aff6b46a97214e53f1781a36b"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/arch/x86/quants.c",
+      "overlay_path": "ggml/src/ggml-cpu/arch/x86/quants.c",
+      "mode": "100644",
+      "oid": "1ccbc5299efcac25680e079226680ffad58bf3e9"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/arch/x86/repack.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/arch/x86/repack.cpp",
+      "mode": "100644",
+      "oid": "2f9231588760ace0e745b1d1eadce86cfbd8a845"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/ggml-cpu-impl.h",
+      "overlay_path": "ggml/src/ggml-cpu/ggml-cpu-impl.h",
+      "mode": "100644",
+      "oid": "599904647176c11278b0ec0688c4ba88fcfa4b34"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/ggml-cpu.c",
+      "overlay_path": "ggml/src/ggml-cpu/ggml-cpu.c",
+      "mode": "100644",
+      "oid": "10871fe7b5ad19a14c0ee655a7f2c81b86d3e272"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/llamafile/sgemm.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/llamafile/sgemm.cpp",
+      "mode": "100644",
+      "oid": "8b0caf3d1ef894eea1781cc484b87a3afffab773"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/ops.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/ops.cpp",
+      "mode": "100644",
+      "oid": "430006049a64192ba00b51639074dd0642c8218c"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/ops.h",
+      "overlay_path": "ggml/src/ggml-cpu/ops.h",
+      "mode": "100644",
+      "oid": "f79389744c5da9f7a7c6ce45e1ad5257e0222a0a"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/quants.c",
+      "overlay_path": "ggml/src/ggml-cpu/quants.c",
+      "mode": "100644",
+      "oid": "fadfed630ca1d671c3dfe24873ce28ad71eed9fd"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/quants.h",
+      "overlay_path": "ggml/src/ggml-cpu/quants.h",
+      "mode": "100644",
+      "oid": "ba74c0c77bbdd93c7bd447eb7d97d13b750b5ff9"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/repack.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/repack.cpp",
+      "mode": "100644",
+      "oid": "4bd154bdc5ea6e0901e7baf1601d52051562a8f3"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/repack.h",
+      "overlay_path": "ggml/src/ggml-cpu/repack.h",
+      "mode": "100644",
+      "oid": "0998b31e31c669708cd971c7a36cc7f9d4e151d4"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/CMakeLists.txt",
+      "overlay_path": "ggml/src/ggml-cuda/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "bf3faed90a3d775299347a286e42ba3b2a1261f0"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/common.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/common.cuh",
+      "mode": "100644",
+      "oid": "4a5398654959782c83e9e10c2d2b4bd1b287df5e"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/concat.cu",
+      "overlay_path": "ggml/src/ggml-cuda/concat.cu",
+      "mode": "100644",
+      "oid": "162d1ebfc8e386b3cd91cf888a3d42b3fd478030"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/convert.cu",
+      "overlay_path": "ggml/src/ggml-cuda/convert.cu",
+      "mode": "100644",
+      "oid": "9281b0344dd1446664ebdec065bd85b8ea407305"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/cpy-utils.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/cpy-utils.cuh",
+      "mode": "100644",
+      "oid": "2a45fdd00db7ce67effc77e046472024b4fd0b2c"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/cpy.cu",
+      "overlay_path": "ggml/src/ggml-cuda/cpy.cu",
+      "mode": "100644",
+      "oid": "f62024e3e92d221a735ba992392365bfe911a553"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/cpy.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/cpy.cuh",
+      "mode": "100644",
+      "oid": "335897da0f8542ab009490580a12de16a31bd01e"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/dequantize.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/dequantize.cuh",
+      "mode": "100644",
+      "oid": "3a8c04f9d68b74d4e8fcd616cc25944d852ae148"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/fattn-common.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/fattn-common.cuh",
+      "mode": "100644",
+      "oid": "bc13eb38f885f4faf7b582a35bf9882973b649a5"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/fattn-mma-f16.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/fattn-mma-f16.cuh",
+      "mode": "100644",
+      "oid": "8258c11e5717999e72e8f3681bca28155ecce417"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/fattn.cu",
+      "overlay_path": "ggml/src/ggml-cuda/fattn.cu",
+      "mode": "100644",
+      "oid": "d448736aeb1d4eaaa466449963c63d566e5b51e8"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/fwht.cu",
+      "overlay_path": "ggml/src/ggml-cuda/fwht.cu",
+      "mode": "100644",
+      "oid": "0db27e4ebde6d2e69e071a6f6b07f5bce0b791fa"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/fwht.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/fwht.cuh",
+      "mode": "100644",
+      "oid": "cc71b8d7e9f54359de3b1c8d95b10871ca5146f2"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/gated-delta-net-mma.cu",
+      "overlay_path": "ggml/src/ggml-cuda/gated-delta-net-mma.cu",
+      "mode": "100644",
+      "oid": "1b43f53419b76319ec89301d1cabfabf98509d29"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/gated-delta-net-mma.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/gated-delta-net-mma.cuh",
+      "mode": "100644",
+      "oid": "b1fd6e9509333680e0c51208be9031ae1c50c42f"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/gated_delta_net.cu",
+      "overlay_path": "ggml/src/ggml-cuda/gated_delta_net.cu",
+      "mode": "100644",
+      "oid": "845a7dea356617d92908eedb53d30e8884ecd2ae"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/gated_delta_net.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/gated_delta_net.cuh",
+      "mode": "100644",
+      "oid": "bde78c42daf632074a8fbb6e2cc480ed1256066d"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/gated_delta_net_l8.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/gated_delta_net_l8.cuh",
+      "mode": "100644",
+      "oid": "875cb2b84e21c9641a81c600c5e281d766d82429"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/gated_delta_net_l8p.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/gated_delta_net_l8p.cuh",
+      "mode": "100644",
+      "oid": "23d0a955129d732e44cae245f37a0aa05613e0f8"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/getrows.cu",
+      "overlay_path": "ggml/src/ggml-cuda/getrows.cu",
+      "mode": "100644",
+      "oid": "94a9bb855837c5a3b40da1797f0b78e82adde5ed"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/ggml-cuda.cu",
+      "overlay_path": "ggml/src/ggml-cuda/ggml-cuda.cu",
+      "mode": "100644",
+      "oid": "d45d9a4501bb83abc72a80a1917d76bcfce1fffb"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/l2-hint.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/l2-hint.cuh",
+      "mode": "100644",
+      "oid": "d1b99a64150979c28e2f7b66f9e893c953e0406f"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mma.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mma.cuh",
+      "mode": "100644",
+      "oid": "168b8cab0a362e603be99e664957c612eaa44f64"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-ampere.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-ampere.cuh",
+      "mode": "100644",
+      "oid": "0349a127a09ee5252f1d51fc91571927d72767fa"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-blackwell.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-blackwell.cuh",
+      "mode": "100644",
+      "oid": "7ead66f5d169134ad972a59e1710e62e466985d9"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-cdna.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-cdna.cuh",
+      "mode": "100644",
+      "oid": "34852405b770b2862a3798e4a369a6e7d27ef37b"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-gcn.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-gcn.cuh",
+      "mode": "100644",
+      "oid": "37a57679f7efe7e155fb118401dd9769fd2e3213"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-pascal-dp4a.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-pascal-dp4a.cuh",
+      "mode": "100644",
+      "oid": "10fb16838ab148da849c91c39f0ea7243c33ae04"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-pascal-older.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-pascal-older.cuh",
+      "mode": "100644",
+      "oid": "dfb9357a1a63226276526a5c607ce77afef49281"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-rdna2.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-rdna2.cuh",
+      "mode": "100644",
+      "oid": "6770411753e34f98bace332601fa1f0fab8434a2"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-rdna3-5.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-rdna3-5.cuh",
+      "mode": "100644",
+      "oid": "b943eea136b2fd8414398f03b27aeb6c8af34979"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-rdna3.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-rdna3.cuh",
+      "mode": "100644",
+      "oid": "9678fdc3375d1d9a742766a402f0ac5dfe4611f7"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-config-rdna4.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-config-rdna4.cuh",
+      "mode": "100644",
+      "oid": "6b774dece57a7ca8b1502ecd8d737e68bddb681d"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-hopper-q1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-hopper-q1.cu",
+      "mode": "100644",
+      "oid": "b74b81d73fc76e3057d42780ce89456535709fa4"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-load-tiles.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-load-tiles.cuh",
+      "mode": "100644",
+      "oid": "2b17afd9d0f8b03b35af353f836aadcc73f1d536"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-pq2-j128.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-pq2-j128.cuh",
+      "mode": "100644",
+      "oid": "265fcd83d3de014971c859cda74f352b26f348ea"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq-vec-dot.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq-vec-dot.cuh",
+      "mode": "100644",
+      "oid": "e0732f816a161e01b0a848b67c2f3da1ac84fe5c"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq.cu",
+      "overlay_path": "ggml/src/ggml-cuda/mmq.cu",
+      "mode": "100644",
+      "oid": "9ccca4e799464f411d5656b08a2a081e87fbf9f8"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmq.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmq.cuh",
+      "mode": "100644",
+      "oid": "d3f4a65c8f73c2fe9c741ac8a67b5b4c2b32fab4"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmvf.cu",
+      "overlay_path": "ggml/src/ggml-cuda/mmvf.cu",
+      "mode": "100644",
+      "oid": "41533d321f03a7e163e59d9e89027eee6ad4eff5"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmvf.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmvf.cuh",
+      "mode": "100644",
+      "oid": "b7726d0949815e4624cbcd6724480e3084a18eb7"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmvq-pq2_0.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmvq-pq2_0.cuh",
+      "mode": "100644",
+      "oid": "850ccd83417878b108e855237862147815e8876c"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmvq-ptq1_0.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/mmvq-ptq1_0.cuh",
+      "mode": "100644",
+      "oid": "8e3ce5e42fd7643662981c99d454803c6d8ae008"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/mmvq.cu",
+      "overlay_path": "ggml/src/ggml-cuda/mmvq.cu",
+      "mode": "100644",
+      "oid": "74282b39f1a3092fc379e0901c01160c8406f668"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/moe-reduce.cu",
+      "overlay_path": "ggml/src/ggml-cuda/moe-reduce.cu",
+      "mode": "100644",
+      "oid": "2a086fe20c52141995313c2af723d794536e5e53"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/moe-reduce.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/moe-reduce.cuh",
+      "mode": "100644",
+      "oid": "c3e43b93b10d780e78c2f07f6a832d507ec3eeb7"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/moe-weighted-reduction.cu",
+      "overlay_path": "ggml/src/ggml-cuda/moe-weighted-reduction.cu",
+      "mode": "100644",
+      "oid": "febecd41066f19dc0acd41a43f170594da0ddb83"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/moe-weighted-reduction.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/moe-weighted-reduction.cuh",
+      "mode": "100644",
+      "oid": "6bf35998235434121a39911c29a3a422dc00239c"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/norm.cu",
+      "overlay_path": "ggml/src/ggml-cuda/norm.cu",
+      "mode": "100644",
+      "oid": "151e40a2d1c95ee534230bd79e2007a0e443a242"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/norm.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/norm.cuh",
+      "mode": "100644",
+      "oid": "0780be64bdfd86a3eb993fc130b1ba5b70d0499b"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/quantize.cu",
+      "overlay_path": "ggml/src/ggml-cuda/quantize.cu",
+      "mode": "100644",
+      "oid": "3199043831a67e767e2327e3a44b654f90848574"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/quantize.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/quantize.cuh",
+      "mode": "100644",
+      "oid": "f9a80f2f03d4a244d458eefaee026f488f9f0eab"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/rope.cu",
+      "overlay_path": "ggml/src/ggml-cuda/rope.cu",
+      "mode": "100644",
+      "oid": "ee1ff7600f2bc0310dc0545af841d51a4364becd"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/scale.cu",
+      "overlay_path": "ggml/src/ggml-cuda/scale.cu",
+      "mode": "100644",
+      "oid": "a2e8c8a28718d5a6ab9987f9b19d2c9bd4b2344c"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/set-rows.cu",
+      "overlay_path": "ggml/src/ggml-cuda/set-rows.cu",
+      "mode": "100644",
+      "oid": "0864e297e19325c67348b5c32fbf94caa0b270a1"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/ssm-conv.cu",
+      "overlay_path": "ggml/src/ggml-cuda/ssm-conv.cu",
+      "mode": "100644",
+      "oid": "4efd31d6196d982a3a726aff9b5553cbc59cf15f"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/ssm-conv.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/ssm-conv.cuh",
+      "mode": "100644",
+      "oid": "6c0f8567a545e43ebf92f6d80d6352df98f14dff"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_1-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_1-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "355554a1689cfb21c1d6958871a50af4065c0b44"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_16-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_16-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "a79fa0782a837b68b4e2977476bbf06bab100362"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_16-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_16-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "709e5de205428febf48d801bb02e6251e80378eb"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_16-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_16-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "6f475ec0d22b111d274bb4383215a85ae42334ab"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_2-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_2-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "4144c8e3ab408c715ce46651404083b49178f164"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_2-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_2-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "859de760e9aad81840fba66463fa0435268dc266"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_32-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_32-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "5b116735761eb9d4ae7ce89683423d4d4343a271"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_32-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_32-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "861a34c1444c1635e9a724be9ee0d21fce0a4a08"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_4-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_4-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "99c3234ee476203097274dbccef7f0cb30360f40"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_4-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_4-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "d909b720b7b71566b7eff515da6d50713b4121f6"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_4-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_4-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "cdee7c6fbbdd66293b7f2ce0dcd1a8c23487c372"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_64-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_64-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "ab677bed38bbca15cc68e5cf8c853f4e782c1779"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "d9de18d31435581d8052063c33878d2ece1f2877"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "68f48ae6a4f4c79579976760313dd286c7290610"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "c7655a7b13253397f7c91dc2889a332551b23c54"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q4_0-ncols1_8-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "e9cb67038d16f5216e8c04f74091063713e2b88d"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_1-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_1-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "ef09f7b7bcbda9f9cc7c8559fe31c77e1b3fa945"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_16-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_16-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "c7a048adef7ed895c0aabc98c37c741a9f5a5489"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_16-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_16-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "6dd74f06b9be5785fe1c6ebb46deade292681327"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_16-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_16-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "8341b5f9276b59c8e736bc96f74f5ecfa076b1be"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_2-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_2-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "991759e39e81e9da2c55b47ef4cdd51e3edd2c92"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_2-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_2-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "0cdd4b1e7c2177b76f0cde5c2cc88e1d6d6f1ed5"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_32-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_32-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "b0d5f0402748c508a9bddedf4b85ae288357a021"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_32-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_32-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "e4086fba93bda9aaabbfa55c2688ab1cbdf486d0"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_4-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_4-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "0388387f6c65b1c594e44519f133ee255408673a"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_4-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_4-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "29886f86766ab983abc2b611e0aecbe3f9fa82e2"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_4-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_4-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "b0d857926025ecccbeb0cea33fd1d20bec16ba3d"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_64-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_64-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "c5c46959f2d214fffe3d8dca59025716bed6b182"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_1.cu",
+      "mode": "100644",
+      "oid": "ba806751602d8644aa1ec609bdfd2aa9aefcba45"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_2.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_2.cu",
+      "mode": "100644",
+      "oid": "b2fdf9639c55bcb91c895bb5385799e710f583c0"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_4.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_4.cu",
+      "mode": "100644",
+      "oid": "cfe288e52d4a2a630e40041204cd11f6978dd9e2"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_8.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-mma-f16-instance-q8_0-ncols1_8-ncols2_8.cu",
+      "mode": "100644",
+      "oid": "1c35d44c201b946062b6b0737d65ea282ec4252b"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-bf16-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-bf16-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "3159cbfa17dde69e0f603abd2cbd848a81715d90"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-f16-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-f16-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "010fe987ddcbe699ac368dc10de25c6077b8b6aa"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-bf16.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-bf16.cu",
+      "mode": "100644",
+      "oid": "2bad238b32f74bbac888d824f0dc22e7ceda40aa"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-f16.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-f16.cu",
+      "mode": "100644",
+      "oid": "6382418be8b09030bb07d287b8f5f802bb80e9ef"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "af5eaedf931c1956c59b216d484c20cf4a0979b0"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q4_0.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q4_0.cu",
+      "mode": "100644",
+      "oid": "65f07c4e5b0cc95940a0a56939a62af13ee07b84"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q4_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q4_1.cu",
+      "mode": "100644",
+      "oid": "4d0c5834bde27758b10f5b67b00ea7beea4ee6bd"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q5_0.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q5_0.cu",
+      "mode": "100644",
+      "oid": "0dd852ac05b1cd8b62e769504f38b0e7c02bb1ea"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q5_1.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q5_1.cu",
+      "mode": "100644",
+      "oid": "970a2bc2e20c31a31b2b16bf73d2c9ef0ec4ab12"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q8_0.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-pq2_0m-q8_0.cu",
+      "mode": "100644",
+      "oid": "7b45ded31b1f78f3e773f37702fd801733543723"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q4_0-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q4_0-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "5d723c1940d1a7b4a97e3ebf5460e49944dd1d7f"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q4_1-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q4_1-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "ec0ca46da31ec3302865c390059cfab1cf2d2b42"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q5_0-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q5_0-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "7d11543dee2004bafe34b749b8e20eb4c43a60b5"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q5_1-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q5_1-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "ad5e3c2aab4c9072a3f97e0ca626167da75ed97d"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q8_0-pq2_0m.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/fattn-vec-instance-q8_0-pq2_0m.cu",
+      "mode": "100644",
+      "oid": "679fcfd6db1d81a67c07d932ce7f10945775162e"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/generate_cu_files.py",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/generate_cu_files.py",
+      "mode": "100755",
+      "oid": "465d3327b2b6c7fe3ed23e987ac96c5aa90b2734"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/mmq-instance-pq1_0.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/mmq-instance-pq1_0.cu",
+      "mode": "100644",
+      "oid": "3da6938dc5dda91f2298bb9d3beab46756a50708"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/mmq-instance-pq2_0.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/mmq-instance-pq2_0.cu",
+      "mode": "100644",
+      "oid": "ed0e2c4fef517a7cabaf9b36b8138bc510837c00"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/template-instances/mmq-instance-ptq1_0.cu",
+      "overlay_path": "ggml/src/ggml-cuda/template-instances/mmq-instance-ptq1_0.cu",
+      "mode": "100644",
+      "oid": "692e952986bd5c1f0d15f30cb64602b6af694de7"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/top-k-select.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/top-k-select.cuh",
+      "mode": "100644",
+      "oid": "0abfb93c036c3682acde7edad5b45f6d7649e53f"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/top-k.cu",
+      "overlay_path": "ggml/src/ggml-cuda/top-k.cu",
+      "mode": "100644",
+      "oid": "b85f9b4e26d16250ce7c115f3accedc3bd6f3c45"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/vecdotq.cuh",
+      "overlay_path": "ggml/src/ggml-cuda/vecdotq.cuh",
+      "mode": "100644",
+      "oid": "e4e07c83a035fd6e531122fe0ec9dc97f15b5cab"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/vendors/hip.h",
+      "overlay_path": "ggml/src/ggml-cuda/vendors/hip.h",
+      "mode": "100644",
+      "oid": "55b47a678aac552856b7163dcb9a93e11817d4e7"
+    },
+    {
+      "path": "ggml/src/ggml-cuda/vendors/musa.h",
+      "overlay_path": "ggml/src/ggml-cuda/vendors/musa.h",
+      "mode": "100644",
+      "oid": "553ea1dc34c7a5cd15a2f0100567e8bb5c74d747"
+    },
+    {
+      "path": "ggml/src/ggml-hip/CMakeLists.txt",
+      "overlay_path": "ggml/src/ggml-hip/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "4f4e9c1b4c5f7ef7562edb1bdf1fc02f1519f4b8"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-context.m",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-context.m",
+      "mode": "100644",
+      "oid": "182c31ab965ca1d6decaaf5f109af461997419e9"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-device.cpp",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-device.cpp",
+      "mode": "100644",
+      "oid": "d55b152bf0b988c5c4f844771efdaafc65a386f6"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-device.h",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-device.h",
+      "mode": "100644",
+      "oid": "57a6347bf6e3f83ad085821a66010425048ee593"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-device.m",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-device.m",
+      "mode": "100644",
+      "oid": "37acca73b4a89c1dacdc615160a99405e1584b9e"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-fusion.cpp",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-fusion.cpp",
+      "mode": "100644",
+      "oid": "414280ac8e508d9f9e99854fd0cef8483f33d662"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-fusion.h",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-fusion.h",
+      "mode": "100644",
+      "oid": "3217ffd779b480746c854759c6d40f504e81f5aa"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-impl.h",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-impl.h",
+      "mode": "100644",
+      "oid": "3e9cf2dff9f2cc16191accc43cba0695f1a91c11"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-ops.cpp",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-ops.cpp",
+      "mode": "100644",
+      "oid": "fe9bb4383174f25fcd255aa74397b720a87d2ef4"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal-ops.h",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal-ops.h",
+      "mode": "100644",
+      "oid": "3dc2672a6ba02c664812ee273a5bf0bc97b79704"
+    },
+    {
+      "path": "ggml/src/ggml-metal/ggml-metal.cpp",
+      "overlay_path": "ggml/src/ggml-metal/ggml-metal.cpp",
+      "mode": "100644",
+      "oid": "9c4db7638b7679b0d5791ca236270ba5798993d7"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/dequantize.h",
+      "overlay_path": "ggml/src/ggml-metal/kernels/dequantize.h",
+      "mode": "100644",
+      "oid": "7a35757f58d2e2149d87cd58725d80823fd14e11"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/gated_delta_net.metal",
+      "overlay_path": "ggml/src/ggml-metal/kernels/gated_delta_net.metal",
+      "mode": "100644",
+      "oid": "98da9b7d1f089e3ae154d5e2ef385e7515dacf53"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/misc.metal",
+      "overlay_path": "ggml/src/ggml-metal/kernels/misc.metal",
+      "mode": "100644",
+      "oid": "c2f605f8809f818963ec3427e4ef6c19a79c202e"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/mul_mm.metal",
+      "overlay_path": "ggml/src/ggml-metal/kernels/mul_mm.metal",
+      "mode": "100644",
+      "oid": "b0b23df029c9c9512cb0214536a2971aa9193790"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/mul_mv.metal",
+      "overlay_path": "ggml/src/ggml-metal/kernels/mul_mv.metal",
+      "mode": "100644",
+      "oid": "faad89b7b6900bb6b465fb921ed4c96042dc913e"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/quantize.h",
+      "overlay_path": "ggml/src/ggml-metal/kernels/quantize.h",
+      "mode": "100644",
+      "oid": "dca9a921f77a8fa4ef09f1d7eb7698cbfac7deeb"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/quantize.metal",
+      "overlay_path": "ggml/src/ggml-metal/kernels/quantize.metal",
+      "mode": "100644",
+      "oid": "7ac401dda8cfa28dfdaefefc938a188150d102da"
+    },
+    {
+      "path": "ggml/src/ggml-metal/kernels/ssm.metal",
+      "overlay_path": "ggml/src/ggml-metal/kernels/ssm.metal",
+      "mode": "100644",
+      "oid": "b6e9e430a1168878ea2fbe8c2e86653c67c87eae"
+    },
+    {
+      "path": "ggml/src/ggml-musa/CMakeLists.txt",
+      "overlay_path": "ggml/src/ggml-musa/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "7fa9bd43ad63dddacf51caaccd498c6ce5431b5c"
+    },
+    {
+      "path": "ggml/src/ggml-opencl/ggml-opencl.cpp",
+      "overlay_path": "ggml/src/ggml-opencl/ggml-opencl.cpp",
+      "mode": "100644",
+      "oid": "4c9b66071350bed29fe7c1aefbadcff333c53fab"
+    },
+    {
+      "path": "ggml/src/ggml-quants.c",
+      "overlay_path": "ggml/src/ggml-quants.c",
+      "mode": "100644",
+      "oid": "62badbae0d3ee04b4bc532090480d061c0ae00d7"
+    },
+    {
+      "path": "ggml/src/ggml-quants.h",
+      "overlay_path": "ggml/src/ggml-quants.h",
+      "mode": "100644",
+      "oid": "307f3fe8d39a10d85b8520ac9a414150379fd48a"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/CMakeLists.txt",
+      "overlay_path": "ggml/src/ggml-sycl/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "9baf82e0c81e1f05ba3500741492f036b3da6632"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/common.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/common.hpp",
+      "mode": "100644",
+      "oid": "bb2919bf689787e522331fc9030a50c162e30eea"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/concat.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/concat.cpp",
+      "mode": "100644",
+      "oid": "6c0bee29ee00b7861c9b484dd1a9e9efb033d243"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/convert.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/convert.cpp",
+      "mode": "100644",
+      "oid": "f9eb982ffafbf8513106084a7d80e47d195859c8"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/convert.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/convert.hpp",
+      "mode": "100644",
+      "oid": "bbd9fe1241840fa510fb143f9de8eaea8105d55a"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/cpy.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/cpy.cpp",
+      "mode": "100644",
+      "oid": "8b3651a55bb85d5524bb3f4182927e25a74b1358"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/dequantize.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/dequantize.hpp",
+      "mode": "100644",
+      "oid": "18f438a01195102f7419295deeb9605861eca1c1"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/dmmv.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/dmmv.cpp",
+      "mode": "100644",
+      "oid": "c32269f6bbac878da97510edd7a4781226c67c9d"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fattn-dec.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/fattn-dec.cpp",
+      "mode": "100644",
+      "oid": "86b74caabb89011c0d47a198979a7bb8e715751c"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fattn-dec.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/fattn-dec.hpp",
+      "mode": "100644",
+      "oid": "32760be8b001dd25bd4e535a6d8bd9d4a96ac194"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fattn-mkl.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/fattn-mkl.cpp",
+      "mode": "100644",
+      "oid": "5cf18ca3526a7d63ecfd5c87abf826a465768013"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fattn-onednn.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/fattn-onednn.cpp",
+      "mode": "100644",
+      "oid": "5135a090fb1aa941687dd3522bc879a660e6762e"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fattn.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/fattn.cpp",
+      "mode": "100644",
+      "oid": "3581e367484b25c570bce1f2ceec3a12de39cd4f"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fusion.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/fusion.cpp",
+      "mode": "100644",
+      "oid": "e558bbfe8b9611d9316e277171ba8e853a77e9ba"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fwht.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/fwht.cpp",
+      "mode": "100644",
+      "oid": "b7de6aee6673ec7bf9ce3282ed0ccf7d873a79ee"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/fwht.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/fwht.hpp",
+      "mode": "100644",
+      "oid": "7dee0ffe38ef6c2006df72e1bb6fb62a767ae279"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/gated_delta_net.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/gated_delta_net.cpp",
+      "mode": "100644",
+      "oid": "c5e0c7a7eefddaa1ab8adf497df9971bb41d11fc"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/gated_delta_net.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/gated_delta_net.hpp",
+      "mode": "100644",
+      "oid": "c086986195da004c98ce62f6e25ddba5612be104"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/gemm.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/gemm.hpp",
+      "mode": "100644",
+      "oid": "54a6c7a91f0b4d008f3ad4d6f0bb2fe75a6f5127"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/getrows.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/getrows.cpp",
+      "mode": "100644",
+      "oid": "19fc6da3250b1d3b79234be27f0607dda5bc346f"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ggml-sycl.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/ggml-sycl.cpp",
+      "mode": "100644",
+      "oid": "a01cd079826ba508933c16a3db7dba25cd5f0a7c"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/mmvq.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/mmvq.cpp",
+      "mode": "100644",
+      "oid": "077ff8b329dd1ff5a5caffff97dc43e8de64b366"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/mmvq.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/mmvq.hpp",
+      "mode": "100644",
+      "oid": "823235dd794c843cdfd53817fc1dcabe21058cb7"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/pq2_xmx.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/pq2_xmx.cpp",
+      "mode": "100644",
+      "oid": "08607328fa26feef4561e27acb0e54aa2fdf8177"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/pq2_xmx.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/pq2_xmx.hpp",
+      "mode": "100644",
+      "oid": "4ad3c7493f0b89ffedcdf7c11d8258214547b855"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ptq1-t2.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/ptq1-t2.cpp",
+      "mode": "100644",
+      "oid": "598b4847dba98b8e0184c2b73e44f7d986d2000f"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ptq1-t2.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/ptq1-t2.hpp",
+      "mode": "100644",
+      "oid": "f6f73bb2b62fb8e59577191d587f15aa63de5b41"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/quantize.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/quantize.hpp",
+      "mode": "100644",
+      "oid": "36305314a4937b35872e4a0685bd2127f8495298"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/quants.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/quants.hpp",
+      "mode": "100644",
+      "oid": "58e80131d776181a15aa0c3e84682195dfcbaf99"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ternsycl/LICENSE.md",
+      "overlay_path": "ggml/src/ggml-sycl/ternsycl/LICENSE.md",
+      "mode": "100644",
+      "oid": "37e99b93421a8830607d76c2bc92fd3b257f749b"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ternsycl/NOTICE",
+      "overlay_path": "ggml/src/ggml-sycl/ternsycl/NOTICE",
+      "mode": "100644",
+      "oid": "44128779c2e6811b4885c9ca5700ed7a5b899f83"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ternsycl/epilogue_dev.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/ternsycl/epilogue_dev.hpp",
+      "mode": "100644",
+      "oid": "c85661cbda2362d466621f1fd499182cb0fb08a9"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ternsycl/int2_int8_dpas.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/ternsycl/int2_int8_dpas.hpp",
+      "mode": "100644",
+      "oid": "9d0d4920769f2aa06bb0aa5233965c2b4f8def33"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/ternsycl/xe2.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/ternsycl/xe2.hpp",
+      "mode": "100644",
+      "oid": "9a25467049bc9b388c96b9f6db72b1613fefb2f0"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/vecdotq.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/vecdotq.hpp",
+      "mode": "100644",
+      "oid": "d6a2e5aa34cf2e66e6532f9573369a68858a163d"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/w8a8.cpp",
+      "overlay_path": "ggml/src/ggml-sycl/w8a8.cpp",
+      "mode": "100644",
+      "oid": "e6a714af888951e4678ef2aef7d304cc4e978839"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/w8a8.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/w8a8.hpp",
+      "mode": "100644",
+      "oid": "492512a5c0bdb951307f0fad9a348e1d4d60d515"
+    },
+    {
+      "path": "ggml/src/ggml-sycl/xe2-dpas.hpp",
+      "overlay_path": "ggml/src/ggml-sycl/xe2-dpas.hpp",
+      "mode": "100644",
+      "oid": "c814bd6da7db3c19e128ca4a4ed7d22d00bfbb03"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/CMakeLists.txt",
+      "overlay_path": "ggml/src/ggml-vulkan/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "c84a6ecc7ac2a2d763f68be38b63730012b873ad"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/ggml-vulkan-buffers.cpp",
+      "overlay_path": "ggml/src/ggml-vulkan/ggml-vulkan-buffers.cpp",
+      "mode": "100644",
+      "oid": "5bff8151cfa1562484b795e949c58d4f0e625bc9"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/ggml-vulkan-push-constants.h",
+      "overlay_path": "ggml/src/ggml-vulkan/ggml-vulkan-push-constants.h",
+      "mode": "100644",
+      "oid": "2506fe9e806450fa5825fd91ab60672c21ae7bd8"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/ggml-vulkan-types.h",
+      "overlay_path": "ggml/src/ggml-vulkan/ggml-vulkan-types.h",
+      "mode": "100644",
+      "oid": "66f47c7c3064dc723da59727cfdefe420a69aac1"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/ggml-vulkan.cpp",
+      "overlay_path": "ggml/src/ggml-vulkan/ggml-vulkan.cpp",
+      "mode": "100644",
+      "oid": "e85a9d9afdcb16ec805118b04fb4a3a2990af2c8"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/copy_to_quant.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/copy_to_quant.comp",
+      "mode": "100644",
+      "oid": "609b496c5637951a96615609b1f07a4265381aaf"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_funcs.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_funcs.glsl",
+      "mode": "100644",
+      "oid": "91b1f554bf3b26cc7752ae24f528c3e6e5a05912"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_pq2_0.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_pq2_0.comp",
+      "mode": "100644",
+      "oid": "f18001e04e26eaa91a5566a0dcd60008035fc485"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_pq2_0m.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_pq2_0m.comp",
+      "mode": "100644",
+      "oid": "300ba370b32ac860d6e506c4f768caa0a364e02b"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_ptq1_0.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/dequant_ptq1_0.comp",
+      "mode": "100644",
+      "oid": "047ed063094160422f9ad10afb4be5449b2e65a3"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/fa_types.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/fa_types.glsl",
+      "mode": "100644",
+      "oid": "b7af49864e97acc9ac8bd8c9a56bfcb2cc28f799"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/flash_attn_dequant.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/flash_attn_dequant.glsl",
+      "mode": "100644",
+      "oid": "eac79e02bd1b605b82917da5a5563b1bfa8f5ebc"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/fwht.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/fwht.comp",
+      "mode": "100644",
+      "oid": "650bafea4e0f84fb0bb3c2967da12a4492d50543"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/ggml_type_ids.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/ggml_type_ids.glsl",
+      "mode": "100644",
+      "oid": "1976262479ed451eb4632931e336d5834cca0849"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_ptq1_0.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vec_ptq1_0.comp",
+      "mode": "100644",
+      "oid": "8516e516c576321d39cdf258b3f591a33fc1ebeb"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq.comp",
+      "mode": "100644",
+      "oid": "3ce2fdcc718ca8efa7efd937c82046ed1c0433f1"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_funcs.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_funcs.glsl",
+      "mode": "100644",
+      "oid": "66dd96c5b9ae6e569c14a1f4c1be09fec6c7bc7f"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_ptq1_0.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mat_vecq_ptq1_0.comp",
+      "mode": "100644",
+      "oid": "a8aa65ea7ecd5d521367d82b8fb3b1e76072ad69"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mm.comp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mm.comp",
+      "mode": "100644",
+      "oid": "0f9b6f085a751b3e7a0679bd6c0af4cf9ec0fe19"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mm_funcs.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/mul_mm_funcs.glsl",
+      "mode": "100644",
+      "oid": "58c95568c3d57d9749af8197a5e9034088d73ed1"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/ptq1_0.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/ptq1_0.glsl",
+      "mode": "100644",
+      "oid": "7eedd832b14f0028ccc0d677c47ccb215d542fef"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/types.glsl",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/types.glsl",
+      "mode": "100644",
+      "oid": "3403a60189fcdb6e530ab84670c8eb94ba14e7ac"
+    },
+    {
+      "path": "ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp",
+      "overlay_path": "ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp",
+      "mode": "100644",
+      "oid": "3be1f1f03e025803ca428e1272c8dac6a67e5a20"
+    },
+    {
+      "path": "ggml/src/ggml-webgpu/ggml-webgpu.cpp",
+      "overlay_path": "ggml/src/ggml-webgpu/ggml-webgpu.cpp",
+      "mode": "100644",
+      "oid": "5c696c662277a88d7824404bcf359213948a6dd1"
+    },
+    {
+      "path": "ggml/src/ggml.c",
+      "overlay_path": "ggml/src/ggml.c",
+      "mode": "100644",
+      "oid": "f7878f94b99ae3e666def6c491d28f689cc2e15c"
+    },
+    {
+      "path": "ggml/src/gguf.cpp",
+      "overlay_path": "ggml/src/gguf.cpp",
+      "mode": "100644",
+      "oid": "5b72a589c049cbc7770f81b4c499a02555c3f0fb"
+    },
+    {
+      "path": "gguf-py/gguf/constants.py",
+      "overlay_path": "gguf-py/gguf/constants.py",
+      "mode": "100644",
+      "oid": "a3f7433eda9fd5d8125804364cb7cbe78f01aae6"
+    },
+    {
+      "path": "gguf-py/gguf/gguf_writer.py",
+      "overlay_path": "gguf-py/gguf/gguf_writer.py",
+      "mode": "100644",
+      "oid": "706d193bd7fe4fc467f5c8c64407a315edb50ade"
+    },
+    {
+      "path": "gguf-py/gguf/scripts/gguf_dspark_to_dflash.py",
+      "overlay_path": "gguf-py/gguf/scripts/gguf_dspark_to_dflash.py",
+      "mode": "100755",
+      "oid": "4dc478d5fb7dc6e88c3e8ffe9db61b8a3bdf6ca5"
+    },
+    {
+      "path": "gguf-py/gguf/tensor_mapping.py",
+      "overlay_path": "gguf-py/gguf/tensor_mapping.py",
+      "mode": "100644",
+      "oid": "7bedbcb5bdd411415ad00108850704a456b47489"
+    },
+    {
+      "path": "gguf-py/pyproject.toml",
+      "overlay_path": "gguf-py/pyproject.toml",
+      "mode": "100644",
+      "oid": "0f84874a9aad26aaff3722e3d38f0305e5906f22"
+    },
+    {
+      "path": "include/llama.h",
+      "overlay_path": "include/llama.h",
+      "mode": "100644",
+      "oid": "e0d652669964eebee08e36b331bf7833852881d8"
+    },
+    {
+      "path": "licenses/yukon-cudafast",
+      "overlay_path": "licenses/yukon-cudafast",
+      "mode": "100644",
+      "oid": "623681b50d5e6f3398806c13dc6d7d63e9cf6c33"
+    },
+    {
+      "path": "scripts/bench-models.sh",
+      "overlay_path": "scripts/bench-models.sh",
+      "mode": "100755",
+      "oid": "f0b49e7e34a97b69d2bd6084b5488e542d874ddc"
+    },
+    {
+      "path": "scripts/ui-assets.cmake",
+      "overlay_path": "scripts/ui-assets.cmake",
+      "mode": "100644",
+      "oid": "8edf4b12074d54c91c69b9be4161109a6b3522a7"
+    },
+    {
+      "path": "src/llama-arch.cpp",
+      "overlay_path": "src/llama-arch.cpp",
+      "mode": "100644",
+      "oid": "e2d6837b3d87d7c720e13aedf30512523f8221fc"
+    },
+    {
+      "path": "src/llama-arch.h",
+      "overlay_path": "src/llama-arch.h",
+      "mode": "100644",
+      "oid": "4c761c6f94478ab0e246234fb1d0dc3893ecbe1b"
+    },
+    {
+      "path": "src/llama-batch.cpp",
+      "overlay_path": "src/llama-batch.cpp",
+      "mode": "100644",
+      "oid": "02efb5453e794dfd5c1140e49e2f87a92b5efce9"
+    },
+    {
+      "path": "src/llama-batch.h",
+      "overlay_path": "src/llama-batch.h",
+      "mode": "100644",
+      "oid": "2d04b81cdcc000094ac21ebb9e6a8c76abe481fc"
+    },
+    {
+      "path": "src/llama-context.cpp",
+      "overlay_path": "src/llama-context.cpp",
+      "mode": "100644",
+      "oid": "d8ff8306e57b21d5e91a4183f4e3b6145815ce43"
+    },
+    {
+      "path": "src/llama-context.h",
+      "overlay_path": "src/llama-context.h",
+      "mode": "100644",
+      "oid": "96ba805cd86d58ae6d2e3b2f2082c3bdb76d8677"
+    },
+    {
+      "path": "src/llama-cparams.h",
+      "overlay_path": "src/llama-cparams.h",
+      "mode": "100644",
+      "oid": "05b28b5ed53e642bf50ac264b4fbef5bdbfd4f9b"
+    },
+    {
+      "path": "src/llama-ext.h",
+      "overlay_path": "src/llama-ext.h",
+      "mode": "100644",
+      "oid": "267fd3032d089f7189db8e37753023e60c634f09"
+    },
+    {
+      "path": "src/llama-grammar.cpp",
+      "overlay_path": "src/llama-grammar.cpp",
+      "mode": "100644",
+      "oid": "22c10f4763eb9ae098ef168d9b9ff8d5238201f9"
+    },
+    {
+      "path": "src/llama-graph.cpp",
+      "overlay_path": "src/llama-graph.cpp",
+      "mode": "100644",
+      "oid": "672b4a3d6ecc29831dd864ce373f509cd3cceaed"
+    },
+    {
+      "path": "src/llama-graph.h",
+      "overlay_path": "src/llama-graph.h",
+      "mode": "100644",
+      "oid": "042bb20f94d876984ba19cca509ed3065d5d5a44"
+    },
+    {
+      "path": "src/llama-hparams.h",
+      "overlay_path": "src/llama-hparams.h",
+      "mode": "100644",
+      "oid": "c507671e5ecfb7bb9536cf45c6a81700f67abe64"
+    },
+    {
+      "path": "src/llama-impl.h",
+      "overlay_path": "src/llama-impl.h",
+      "mode": "100644",
+      "oid": "1d6cf1cf091dc3fed42be0502a10d653e2874761"
+    },
+    {
+      "path": "src/llama-kv-cache-dsv4.cpp",
+      "overlay_path": "src/llama-kv-cache-dsv4.cpp",
+      "mode": "100644",
+      "oid": "3864aaebe1de7895524a4291a6d69c70302137d9"
+    },
+    {
+      "path": "src/llama-kv-cache-dsv4.h",
+      "overlay_path": "src/llama-kv-cache-dsv4.h",
+      "mode": "100644",
+      "oid": "af800febbc93e4f0659ecb3ec56b2916a36ba5aa"
+    },
+    {
+      "path": "src/llama-kv-cache.cpp",
+      "overlay_path": "src/llama-kv-cache.cpp",
+      "mode": "100644",
+      "oid": "5b1e96492c99608310008792357b1d8e7214fb6b"
+    },
+    {
+      "path": "src/llama-kv-cache.h",
+      "overlay_path": "src/llama-kv-cache.h",
+      "mode": "100644",
+      "oid": "52035e5d41c1eb28294f858916f13faa5d710c97"
+    },
+    {
+      "path": "src/llama-memory-recurrent.cpp",
+      "overlay_path": "src/llama-memory-recurrent.cpp",
+      "mode": "100644",
+      "oid": "781d38d1cd267fbb8c84ab0f99ba004d417e3f27"
+    },
+    {
+      "path": "src/llama-memory-recurrent.h",
+      "overlay_path": "src/llama-memory-recurrent.h",
+      "mode": "100644",
+      "oid": "a4f0aae9e179414fc3d768826041644c97f3536b"
+    },
+    {
+      "path": "src/llama-model-loader.cpp",
+      "overlay_path": "src/llama-model-loader.cpp",
+      "mode": "100644",
+      "oid": "8c4d1da5961e97ea5b26dafc165969231031631d"
+    },
+    {
+      "path": "src/llama-model-loader.h",
+      "overlay_path": "src/llama-model-loader.h",
+      "mode": "100644",
+      "oid": "94a99e8c15cfaa3e0baea616928eaaeeb585d13e"
+    },
+    {
+      "path": "src/llama-model.cpp",
+      "overlay_path": "src/llama-model.cpp",
+      "mode": "100644",
+      "oid": "4853d1835b70d0d25e522a41015209e945017652"
+    },
+    {
+      "path": "src/llama-model.h",
+      "overlay_path": "src/llama-model.h",
+      "mode": "100644",
+      "oid": "c09fd10e2bd7ec410370ef5221a8eec9c870bd7c"
+    },
+    {
+      "path": "src/llama-quant.cpp",
+      "overlay_path": "src/llama-quant.cpp",
+      "mode": "100644",
+      "oid": "c8e3bd972ead42e3601c44ddb5e889681f033891"
+    },
+    {
+      "path": "src/models/delta-net-base.cpp",
+      "overlay_path": "src/models/delta-net-base.cpp",
+      "mode": "100644",
+      "oid": "1e655506846812443a354736b405f776baaade7a"
+    },
+    {
+      "path": "src/models/dflash.cpp",
+      "overlay_path": "src/models/dflash.cpp",
+      "mode": "100644",
+      "oid": "25a46893e76f3d32fc3e987faf4566a3aba9364b"
+    },
+    {
+      "path": "src/models/dspark.cpp",
+      "overlay_path": "src/models/dspark.cpp",
+      "mode": "100644",
+      "oid": "4dcdcdada7d8fcc0f5c3deeab32e94bf5d33a8a9"
+    },
+    {
+      "path": "src/models/gemma4.cpp",
+      "overlay_path": "src/models/gemma4.cpp",
+      "mode": "100644",
+      "oid": "4ade212687cf839fd797b786f5d61713b1273988"
+    },
+    {
+      "path": "src/models/models.h",
+      "overlay_path": "src/models/models.h",
+      "mode": "100644",
+      "oid": "ca8ca17213c45204759b8812402371fbc0f8f10e"
+    },
+    {
+      "path": "src/models/qwen35.cpp",
+      "overlay_path": "src/models/qwen35.cpp",
+      "mode": "100644",
+      "oid": "4d6b0258eaf7186dabf0648bc4c8182c89ddc257"
+    },
+    {
+      "path": "src/models/qwen35moe.cpp",
+      "overlay_path": "src/models/qwen35moe.cpp",
+      "mode": "100644",
+      "oid": "02bde69a1daf6525dfa6bc850a83298192f3f692"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "overlay_path": "tests/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "3b9da6c5f8ef38ec721cbe527366d99ec7400efc"
+    },
+    {
+      "path": "tests/gen-tiny-dfly.py",
+      "overlay_path": "tests/gen-tiny-dfly.py",
+      "mode": "100644",
+      "oid": "34c5328aed854c09cbc1d6efc86b03cf136f4b95"
+    },
+    {
+      "path": "tests/gen-tiny-dspark.py",
+      "overlay_path": "tests/gen-tiny-dspark.py",
+      "mode": "100644",
+      "oid": "ceac20d224da060202a475d29eed7390e6c61698"
+    },
+    {
+      "path": "tests/test-backend-ops.cpp",
+      "overlay_path": "tests/test-backend-ops.cpp",
+      "mode": "100644",
+      "oid": "a3e83de2dddcdb719e5fde89870dccef677aaad3"
+    },
+    {
+      "path": "tests/test-chat.cpp",
+      "overlay_path": "tests/test-chat.cpp",
+      "mode": "100644",
+      "oid": "573650d412c4a0154c0f3b99b48d7e29ae99803c"
+    },
+    {
+      "path": "tests/test-dfly-fusion.cpp",
+      "overlay_path": "tests/test-dfly-fusion.cpp",
+      "mode": "100644",
+      "oid": "d0a594b2b8371c80c904e645c7449e84c42aefa0"
+    },
+    {
+      "path": "tests/test-dspark-forward.cpp",
+      "overlay_path": "tests/test-dspark-forward.cpp",
+      "mode": "100644",
+      "oid": "425b36f97d9f8c26a0db3dab38e999ea18838be2"
+    },
+    {
+      "path": "tests/test-dspark-logsnr-meta.cpp",
+      "overlay_path": "tests/test-dspark-logsnr-meta.cpp",
+      "mode": "100644",
+      "oid": "b0e9ba2a75d0cec79be15831b4f0a7e67f1bb8c0"
+    },
+    {
+      "path": "tests/test-dspark-loop.cpp",
+      "overlay_path": "tests/test-dspark-loop.cpp",
+      "mode": "100644",
+      "oid": "9f0f13a4139bb5869c4f5310f77e16bee9cfb05b"
+    },
+    {
+      "path": "tests/test-dspark-real-eval.cpp",
+      "overlay_path": "tests/test-dspark-real-eval.cpp",
+      "mode": "100644",
+      "oid": "3ecffa17628cb13481cb82cadf628d3780be323e"
+    },
+    {
+      "path": "tests/test-gguf.cpp",
+      "overlay_path": "tests/test-gguf.cpp",
+      "mode": "100644",
+      "oid": "38aa47bc850d2a8b4194d0e55d6b6a3dfad6bb9e"
+    },
+    {
+      "path": "tests/test-grammar-integration.cpp",
+      "overlay_path": "tests/test-grammar-integration.cpp",
+      "mode": "100644",
+      "oid": "b2f0fa09ffdf6bd2d8844431ef0aad7a28119a15"
+    },
+    {
+      "path": "tests/test-json-schema-to-grammar.cpp",
+      "overlay_path": "tests/test-json-schema-to-grammar.cpp",
+      "mode": "100755",
+      "oid": "6a89b83d1b92cd9bfcaecf0cae7bf4aaac5c9496"
+    },
+    {
+      "path": "tests/test-json-schema.cpp",
+      "overlay_path": "tests/test-json-schema.cpp",
+      "mode": "100644",
+      "oid": "1b87e6a758cd764a92703eeae82aa5786c835113"
+    },
+    {
+      "path": "tests/test-kv-mean-center.cpp",
+      "overlay_path": "tests/test-kv-mean-center.cpp",
+      "mode": "100644",
+      "oid": "8bc71d6721fbcdd7a3405aa5c7f919e1e329914c"
+    },
+    {
+      "path": "tests/test-llama-archs.cpp",
+      "overlay_path": "tests/test-llama-archs.cpp",
+      "mode": "100644",
+      "oid": "876b30230d1ec330de01bdc3e2a03ffe2698db95"
+    },
+    {
+      "path": "tests/test-moe-weighted-reduce.cpp",
+      "overlay_path": "tests/test-moe-weighted-reduce.cpp",
+      "mode": "100644",
+      "oid": "25e13df4c65d71cd7459e0e459877b64b4ac7ac6"
+    },
+    {
+      "path": "tests/test-mtp-catchup-batch.cpp",
+      "overlay_path": "tests/test-mtp-catchup-batch.cpp",
+      "mode": "100644",
+      "oid": "5de04e8288c87d1dec457c23a0b8ff94c829c4a5"
+    },
+    {
+      "path": "tests/test-ngram-cache-draft.cpp",
+      "overlay_path": "tests/test-ngram-cache-draft.cpp",
+      "mode": "100644",
+      "oid": "66296e32569e2d63ed022170c0c74a841943175f"
+    },
+    {
+      "path": "tests/test-ngram-cache-short.cpp",
+      "overlay_path": "tests/test-ngram-cache-short.cpp",
+      "mode": "100644",
+      "oid": "f87fb67e465dcff0874b4130a0fbd1cdef5dad84"
+    },
+    {
+      "path": "tests/test-pq2-row-shapes.cpp",
+      "overlay_path": "tests/test-pq2-row-shapes.cpp",
+      "mode": "100644",
+      "oid": "b2fc23de4ea9d9d271a2511bba954906c5eafed9"
+    },
+    {
+      "path": "tests/test-prism-hadamard-skip.cpp",
+      "overlay_path": "tests/test-prism-hadamard-skip.cpp",
+      "mode": "100644",
+      "oid": "88432891d7b23224d2b511947227556a5a3e3030"
+    },
+    {
+      "path": "tests/test-ptq1_0-cuda-dot.cpp",
+      "overlay_path": "tests/test-ptq1_0-cuda-dot.cpp",
+      "mode": "100644",
+      "oid": "1987c0dd6d5ba1765d62b1d6dc01fad8d83cc2cb"
+    },
+    {
+      "path": "tests/test-ptq1_0-element-map.cpp",
+      "overlay_path": "tests/test-ptq1_0-element-map.cpp",
+      "mode": "100644",
+      "oid": "d8cf77e10549ef108ac5148d8062ef0e1a30fd0f"
+    },
+    {
+      "path": "tests/test-quantize-fns.cpp",
+      "overlay_path": "tests/test-quantize-fns.cpp",
+      "mode": "100644",
+      "oid": "f211967696080f096f4f65d2b1955b48a3944c51"
+    },
+    {
+      "path": "tests/test-recurrent-state-rollback.cpp",
+      "overlay_path": "tests/test-recurrent-state-rollback.cpp",
+      "mode": "100644",
+      "oid": "7d1a5355dd4aab6eea3527a3c699b5cb9a6e185b"
+    },
+    {
+      "path": "tests/test-sampling-topk-penalties.cpp",
+      "overlay_path": "tests/test-sampling-topk-penalties.cpp",
+      "mode": "100644",
+      "oid": "0c32b5fc87e923f133a1a152395af2bf8c32b07d"
+    },
+    {
+      "path": "tests/test_bench_models.py",
+      "overlay_path": "tests/test_bench_models.py",
+      "mode": "100644",
+      "oid": "75e92eb3b49eab7f6b2ccf1284a85fdbb66524a8"
+    },
+    {
+      "path": "tools/CMakeLists.txt",
+      "overlay_path": "tools/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "bb6604c022015fd1cbc48f2326ee460762ab9d7f"
+    },
+    {
+      "path": "tools/kv-mean-center/CMakeLists.txt",
+      "overlay_path": "tools/kv-mean-center/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "75ca6871bc31c66f6cfe23b66d23ae2b70ddf2da"
+    },
+    {
+      "path": "tools/kv-mean-center/README.md",
+      "overlay_path": "tools/kv-mean-center/README.md",
+      "mode": "100644",
+      "oid": "0a370cad1abca9ccd15d57d6e78d2f8e505bb521"
+    },
+    {
+      "path": "tools/kv-mean-center/kv-mean-center.cpp",
+      "overlay_path": "tools/kv-mean-center/kv-mean-center.cpp",
+      "mode": "100644",
+      "oid": "cc3dccd6445c2d7b680e5ab10bd302e7a1275342"
+    },
+    {
+      "path": "tools/kv-mean-center/make-calib-corpus.sh",
+      "overlay_path": "tools/kv-mean-center/make-calib-corpus.sh",
+      "mode": "100755",
+      "oid": "35bb0e4b670c27e2a74e94cb07dfaad091bea756"
+    },
+    {
+      "path": "tools/llama-bench/llama-bench.cpp",
+      "overlay_path": "tools/llama-bench/llama-bench.cpp",
+      "mode": "100644",
+      "oid": "c5d76bd88f43b0ae5643aca59866dff1c21d50d0"
+    },
+    {
+      "path": "tools/mtp-export/CMakeLists.txt",
+      "overlay_path": "tools/mtp-export/CMakeLists.txt",
+      "mode": "100644",
+      "oid": "769f6bb07c9256656d365d7fb1edd9c378fdd8b7"
+    },
+    {
+      "path": "tools/mtp-export/mtp-export.cpp",
+      "overlay_path": "tools/mtp-export/mtp-export.cpp",
+      "mode": "100644",
+      "oid": "87e99762c3bfdb37c2e564939db471d69b9f06f4"
+    },
+    {
+      "path": "tools/quantize/quantize.cpp",
+      "overlay_path": "tools/quantize/quantize.cpp",
+      "mode": "100644",
+      "oid": "9d795b4fd6aa391f6808d9cd70375c0aa29ce89c"
+    },
+    {
+      "path": "tools/quantize/tests.sh",
+      "overlay_path": "tools/quantize/tests.sh",
+      "mode": "100644",
+      "oid": "446534d4fd585daca1d6271ea4cd3a3f1f39ff07"
+    },
+    {
+      "path": "tools/server/server-common.cpp",
+      "overlay_path": "tools/server/server-common.cpp",
+      "mode": "100644",
+      "oid": "a8e77e50e6089d16c92f7dee0d8ffdb4ef480564"
+    },
+    {
+      "path": "tools/server/server-common.h",
+      "overlay_path": "tools/server/server-common.h",
+      "mode": "100644",
+      "oid": "737fec769fd74a91a2cbc4fe9aa7328c3e583254"
+    },
+    {
+      "path": "tools/server/server-context.cpp",
+      "overlay_path": "tools/server/server-context.cpp",
+      "mode": "100644",
+      "oid": "1fc0656d78a235607962269a9ad7e78ab0fe77a3"
+    },
+    {
+      "path": "tools/server/server-task.cpp",
+      "overlay_path": "tools/server/server-task.cpp",
+      "mode": "100644",
+      "oid": "8e30d387fc8d281c716ba7f85f9a9b7954826f50"
+    },
+    {
+      "path": "tools/server/server-task.h",
+      "overlay_path": "tools/server/server-task.h",
+      "mode": "100644",
+      "oid": "7f6945bf17f6e0dbb59b3cd6ffad75168c48b763"
+    },
+    {
+      "path": "tools/server/tests/unit/test_speculative.py",
+      "overlay_path": "tools/server/tests/unit/test_speculative.py",
+      "mode": "100644",
+      "oid": "179f1e6a4e478417b91228119753262d8b11ddba"
+    },
+    {
+      "path": "tools/server/tests/utils.py",
+      "overlay_path": "tools/server/tests/utils.py",
+      "mode": "100644",
+      "oid": "f03727c22f7e96bac7a83a25128d1a8b7ff2415b"
+    }
+  ]
+}

@@ -22,6 +22,7 @@ EXT_ROOT = ROOT / "extensionalities"
 WORKFLOW_FILES = (
     ".github/workflows/alpaca-ci.yml",
     ".github/workflows/alpaca-upstream-sync.yml",
+    ".github/workflows/alpaca-bonsai-sync.yml",
 )
 CPP_SOURCE_SUFFIXES = (
     ".c",
@@ -133,15 +134,9 @@ def python_tests():
     )
 
 
-def cpp_smoke():
-    """Configure, build, and execute CPU downstream C++ targets and `alpaca-smoke-test`.
-
-    Accepts no parameters.
-    Returns None after building `alpaca-smoke-test`, `alpaca-clairic-head`, and
-    `alpaca-clairic-live` into `extensionalities/build-smoke` and passing smoke tests.
-    Raises subprocess.CalledProcessError or subprocess.TimeoutExpired on failure.
-    """
-    build_dir = EXT_ROOT / "build-smoke"
+def _build_and_smoke(flavor, build_subdir):
+    """Configure, build, and execute CPU downstream C++ targets for `flavor` (`upstream` or `bonsai`)."""
+    build_dir = EXT_ROOT / build_subdir
     configure_cmd = [
         "cmake",
         "-S",
@@ -152,6 +147,7 @@ def cpp_smoke():
     if shutil.which("ninja"):
         configure_cmd.extend(["-G", "Ninja"])
     configure_cmd.extend([
+        f"-DALPACA_FLAVOR={flavor}",
         "-DCMAKE_BUILD_TYPE=Release",
         "-DGGML_CUDA=OFF",
         "-DBUILD_SHARED_LIBS=OFF",
@@ -173,6 +169,16 @@ def cpp_smoke():
     run(str(build_dir / "bin" / "alpaca-smoke-test"), timeout=60)
 
 
+def cpp_smoke():
+    """Configure, build, and execute CPU downstream C++ targets against upstream `llama.cpp`."""
+    _build_and_smoke("upstream", "build-smoke")
+
+
+def bonsai_smoke():
+    """Materialize `extensionalities/bonsai/`, build C++ targets (`-DALPACA_FLAVOR=bonsai`), and run smoke test."""
+    _build_and_smoke("bonsai", "build-bonsai-smoke")
+
+
 def main():
     """Dispatch one scoped Alpaca.cpp downstream CI command.
 
@@ -183,13 +189,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("changes", "workflows", "python-tests", "cpp-smoke", "check"),
+        choices=("changes", "workflows", "python-tests", "cpp-smoke", "bonsai-smoke", "check"),
     )
     args = parser.parse_args()
     if args.command == "changes":
         force = (
             os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-            or os.environ.get("HEAD_BRANCH", "").startswith("automation/upstream-sync/")
+            or os.environ.get("HEAD_BRANCH", "").startswith(
+                ("automation/upstream-sync/", "automation/bonsai-sync/")
+            )
         )
         required = needs_checks(
             ROOT,
@@ -209,10 +217,13 @@ def main():
         python_tests()
     elif args.command == "cpp-smoke":
         cpp_smoke()
+    elif args.command == "bonsai-smoke":
+        bonsai_smoke()
     else:
         workflows()
         python_tests()
         cpp_smoke()
+        bonsai_smoke()
 
 
 if __name__ == "__main__":
