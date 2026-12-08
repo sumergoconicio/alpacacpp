@@ -13,7 +13,7 @@
 | Protected files outside `extensionalities/` | `.github/workflows/` and `.github/README.md` only |
 | Upstream root and core edits | None (`CMakeLists.txt`, `include/`, `src/`, `ggml/`, `common/`, `tools/`, `README.md`, and `AGENTS.md` stay untouched) |
 
-All custom source code (`src/clairic-head/`), Bonsai overlay deltas (`bonsai/`), CMake rules (`CMakeLists.txt`), tests (`tests/`), scripts (`scripts/`), and docs (`docs/`) stay inside `extensionalities/`.
+All custom source code (`src/clairic-head/`, `src/clairvoyance-2b-decisions/`), Bonsai overlay deltas (`bonsai/`), CMake rules (`CMakeLists.txt`), tests (`tests/`), scripts (`scripts/`), and docs (`docs/`) stay inside `extensionalities/`.
 
 ## Quickstart
 
@@ -43,10 +43,11 @@ cmake -S extensionalities -B extensionalities/build-smoke -G Ninja \
   -DBUILD_SHARED_LIBS=OFF
 
 cmake --build extensionalities/build-smoke \
-  --target alpaca-smoke-test alpaca-clairic-head alpaca-clairic-live \
+  --target alpaca-smoke-test alpaca-clairic-head alpaca-clairic-live clairvoyance-2b-decisions-test clairvoyance-2b-decisions \
   -j "$(nproc)"
 
 ./extensionalities/build-smoke/bin/alpaca-smoke-test
+./extensionalities/build-smoke/bin/clairvoyance-2b-decisions-test
 ```
 
 Expected output: `PASS: alpaca-smoke-test [flavor=upstream] (upstream llama API, alpaca_llama_bridge, ggml_mul_mat [4,32], clairic_head API)`.
@@ -63,10 +64,11 @@ cmake -S extensionalities -B extensionalities/build-bonsai-smoke -G Ninja \
   -DBUILD_SHARED_LIBS=OFF
 
 cmake --build extensionalities/build-bonsai-smoke \
-  --target alpaca-smoke-test alpaca-clairic-head alpaca-clairic-live \
+  --target alpaca-smoke-test alpaca-clairic-head alpaca-clairic-live clairvoyance-2b-decisions-test clairvoyance-2b-decisions \
   -j "$(nproc)"
 
 ./extensionalities/build-bonsai-smoke/bin/alpaca-smoke-test
+./extensionalities/build-bonsai-smoke/bin/clairvoyance-2b-decisions-test
 ```
 
 Expected output: `PASS: alpaca-smoke-test [flavor=bonsai] (PrismML PQ2_0/PTQ1_0, llama API, alpaca_llama_bridge, ggml_mul_mat [4,32], clairic_head API)`.
@@ -120,6 +122,17 @@ python3 extensionalities/scripts/export_clairic_head_gguf.py \
   --quant both
 ```
 
+### Exporting and auditing the Clairvoyance-2b decision LoRA
+
+Audit an exported `adapter_q8_0.gguf` with Python stdlib only (`--audit-only`), or wrap upstream `convert_lora_to_gguf.py` for PEFT conversion, and write `clairvoyance_config.json` (see [docs/clairvoyance-2b-decisions.md](docs/clairvoyance-2b-decisions.md)):
+
+```bash
+python3 -B extensionalities/scripts/export_clairvoyance_2b_gguf.py \
+  --audit-only \
+  --adapter-gguf /path/to/adapter_q8_0.gguf \
+  --output-dir /path/to/output
+```
+
 ## Dual weekly upstream syncs
 
 `alpacacpp` runs two non-overlapping weekly sync workflows in the `alpaca-auto-sync` concurrency group. Read the [dual-upstream sync architecture and runbook](docs/upstream-sync.md) for commit ancestry invariants, dry-run commands, and recovery steps.
@@ -145,6 +158,7 @@ Configure these settings once in `sumergoconicio/alpacacpp`:
 
 ## Docs and support
 
+- [Clairvoyance-2b decisions guide](docs/clairvoyance-2b-decisions.md) — detachable `A1` `r=4` `Q8_0` LoRA readout contract, multimodal (`image`/`audio`/`video`) CLI and `--serve` HTTP usage, calibration defaults, and parity checks.
 - [Dual-upstream sync architecture and runbook](docs/upstream-sync.md) — interlock invariants, offline Bonsai materialization, and recovery guide.
 - [Documentation index](docs/README.md) — component architecture, test suite map, and Clairic head export details.
 - [Workspace agent instructions](AGENTS.md) — ChAI routing, isolation boundaries, and verified commands.
