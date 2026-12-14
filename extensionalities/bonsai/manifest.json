@@ -2,17 +2,20 @@
   "schema": "alpaca.bonsai-overlay/v1",
   "upstream_repo": "PrismML-Eng/llama.cpp",
   "upstream_branch": "prism",
-  "prism_commit": "d22d403288e4fce2e8b3f344b98e5c8e71575d6e",
-  "prism_tree": "f70831e12e5534de468af83f4f13bfcf1e016fc8",
+  "prism_commit": "cefef7c9d1415814ef2d00ca721ee1b8a6984d55",
+  "prism_tree": "7058bc3f4047247baa320a568e5d8e34ae0f1ac9",
   "ggml_merge_base": "d854d98bae598388ecea1ed84396587e5edc326d",
   "ggml_merge_base_tree": "a310acdb5ad80bbf04342ad8790742a1d102a4a2",
-  "overlay_file_count": 571,
-  "deleted_file_count": 8,
+  "overlay_file_count": 595,
+  "deleted_file_count": 11,
   "deleted_paths": [
     ".github/labeler.yml",
     ".github/workflows/labeler.yml",
     ".github/workflows/pr-draft-label.yml",
     "ggml/src/ggml-hexagon/htp/hex-profile.h",
+    "ggml/src/ggml-hexagon/htp/hmx-mm-kernels-tiled.h",
+    "ggml/src/ggml-hexagon/htp/htp-dcache.c",
+    "ggml/src/ggml-hexagon/htp/htp-dcache.h",
     "ggml/src/ggml-openvino/README.md",
     "ggml/src/ggml-openvino/openvino/op/solve_tri.cpp",
     "ggml/src/ggml-openvino/openvino/pass/fuse_to_sdpa.cpp",
@@ -263,13 +266,19 @@
       "path": "docs/backend/snapdragon/README.md",
       "overlay_path": "docs/backend/snapdragon/README.md",
       "mode": "100644",
-      "oid": "bd970370591c4d998ae8ab3192659ef05cc72f27"
+      "oid": "aea52a067040a92734c8cd932b898710373ee1d4"
     },
     {
       "path": "docs/backend/snapdragon/developer.md",
       "overlay_path": "docs/backend/snapdragon/developer.md",
       "mode": "100644",
-      "oid": "c220ad08a3ec480a6b9722e73526b965eb417668"
+      "oid": "9602848c69ca9e8a24022912ec05fb77bdbab5b4"
+    },
+    {
+      "path": "docs/backend/snapdragon/prism-reconciliation.md",
+      "overlay_path": "docs/backend/snapdragon/prism-reconciliation.md",
+      "mode": "100644",
+      "oid": "c2393794c9d9a7157aaa9449b574d393666c2d29"
     },
     {
       "path": "docs/build.md",
@@ -371,7 +380,7 @@
       "path": "ggml/include/ggml-backend.h",
       "overlay_path": "ggml/include/ggml-backend.h",
       "mode": "100644",
-      "oid": "735ed2c2b0176fbc02f2213986b550410fd7adc7"
+      "oid": "956827b5b5ecf2b9f2c899727ececa2a0cbe663c"
     },
     {
       "path": "ggml/include/ggml-cuda.h",
@@ -407,7 +416,7 @@
       "path": "ggml/src/ggml-backend-meta.cpp",
       "overlay_path": "ggml/src/ggml-backend-meta.cpp",
       "mode": "100644",
-      "oid": "2f073b2b67943fdb5ea4567834f2680021f0c52d"
+      "oid": "abcf4677117bc1262ab4eab09a3babc901e8f796"
     },
     {
       "path": "ggml/src/ggml-backend.cpp",
@@ -416,10 +425,16 @@
       "oid": "36a966e918f17e9d621b2e9bfd05ac26f1ce8b36"
     },
     {
+      "path": "ggml/src/ggml-blas/ggml-blas.cpp",
+      "overlay_path": "ggml/src/ggml-blas/ggml-blas.cpp",
+      "mode": "100644",
+      "oid": "285c96848be864b999ba6f82198c9cfb7cd3f848"
+    },
+    {
       "path": "ggml/src/ggml-cann/ggml-cann.cpp",
       "overlay_path": "ggml/src/ggml-cann/ggml-cann.cpp",
       "mode": "100644",
-      "oid": "016d2320d0e247f6e143a9ead5ef16b29cde9491"
+      "oid": "d29c0bab96eb431fcd8684df8e2c5c7ad3af8266"
     },
     {
       "path": "ggml/src/ggml-common.h",
@@ -486,6 +501,12 @@
       "overlay_path": "ggml/src/ggml-cpu/ggml-cpu.c",
       "mode": "100644",
       "oid": "10871fe7b5ad19a14c0ee655a7f2c81b86d3e272"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/ggml-cpu.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/ggml-cpu.cpp",
+      "mode": "100644",
+      "oid": "b949586bbb89b4d2f288602b042f094dfcd31e9e"
     },
     {
       "path": "ggml/src/ggml-cpu/llamafile/sgemm.cpp",
@@ -665,7 +686,7 @@
       "path": "ggml/src/ggml-cuda/ggml-cuda.cu",
       "overlay_path": "ggml/src/ggml-cuda/ggml-cuda.cu",
       "mode": "100644",
-      "oid": "9777d4033ad0ad0991d41fecbbd3b388c35d5815"
+      "oid": "721b85893c98cb1ffb38a0b1d8af80bcfd8c115b"
     },
     {
       "path": "ggml/src/ggml-cuda/l2-hint.cuh",
@@ -1229,73 +1250,91 @@
       "path": "ggml/src/ggml-et/ggml-et.cpp",
       "overlay_path": "ggml/src/ggml-et/ggml-et.cpp",
       "mode": "100644",
-      "oid": "35a9afabfd3e5895b1d964babe830bdb29e9c92c"
+      "oid": "86a0979e293fde21b8f538ff941566fe7f263a12"
     },
     {
       "path": "ggml/src/ggml-hexagon/CMakeLists.txt",
       "overlay_path": "ggml/src/ggml-hexagon/CMakeLists.txt",
       "mode": "100644",
-      "oid": "fea5770c197f7512666f68f0dcbd2620841ca9a9"
+      "oid": "f388e3335c4b964f5bf5e45882aa3f46812513eb"
     },
     {
       "path": "ggml/src/ggml-hexagon/ggml-hexagon.cpp",
       "overlay_path": "ggml/src/ggml-hexagon/ggml-hexagon.cpp",
       "mode": "100644",
-      "oid": "1ffbe32d9ef6034c1e400686bfad152e45a50b3b"
+      "oid": "36474e2ea1b9acdeec7f39e35400a48e8a8de701"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-common.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp-common.h",
       "mode": "100644",
-      "oid": "235b99c13ad8486a3c6af0d661e0634a8d8828c9"
+      "oid": "5b76b97bd51c01fb321d96dbe76c274157df1c3c"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-drv.cpp",
       "overlay_path": "ggml/src/ggml-hexagon/htp-drv.cpp",
       "mode": "100644",
-      "oid": "9ae4ea7275ac57f077fa35fa3ba192b77c96fc8f"
+      "oid": "224e3e432b914cd1265cebcc2cd58d99f72db4e5"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-drv.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp-drv.h",
       "mode": "100644",
-      "oid": "c88a72940adbf74a393db34f038c5ec89b422189"
+      "oid": "4aa34a21f5a4a8c89a67c8d2afa3d2d4070648aa"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-fusion.cpp",
       "overlay_path": "ggml/src/ggml-hexagon/htp-fusion.cpp",
       "mode": "100644",
-      "oid": "eb08626692f4a9bd360f811890b1839b3c7df88d"
+      "oid": "35972964f27580905b547375fc097226d7293934"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-fusion.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp-fusion.h",
       "mode": "100644",
-      "oid": "e4f711c872f50cd3f4a33c54f6435a5325d3df47"
+      "oid": "6a2b391967f0337363b7da8d6770f6fb6a1e5a14"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-kparams.cpp",
       "overlay_path": "ggml/src/ggml-hexagon/htp-kparams.cpp",
       "mode": "100644",
-      "oid": "fbeb475a45292a5721e61609f4a6c01bd33d1aee"
+      "oid": "629d5b208b7dd9e06f0c54ec55552fde1b4a4312"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-kparams.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp-kparams.h",
       "mode": "100644",
-      "oid": "bae41ef1bbea6b8a1c8b56f90102ccf12e8d42a2"
+      "oid": "c45f2bcc935eaf641b0f659e4414aac670102579"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp-lower.cpp",
+      "overlay_path": "ggml/src/ggml-hexagon/htp-lower.cpp",
+      "mode": "100644",
+      "oid": "372bccb26b22e5151b431732725ac056c0fef9fe"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp-lower.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp-lower.h",
+      "mode": "100644",
+      "oid": "becb5532e812c1528390b81c910ba6cbb595201c"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-opnode.cpp",
       "overlay_path": "ggml/src/ggml-hexagon/htp-opnode.cpp",
       "mode": "100644",
-      "oid": "b7be0cea23c671308e76fdea7f2b618eb85bd9b7"
+      "oid": "5333b4db35e4527d5453c31126d2ad6208b9ce3d"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp-opnode.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp-opnode.h",
+      "mode": "100644",
+      "oid": "904c9f5a92cfc58b9bada52bb600e9a6e2fa2dd8"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-repack.cpp",
       "overlay_path": "ggml/src/ggml-hexagon/htp-repack.cpp",
       "mode": "100644",
-      "oid": "b60c1da63f89f80f8fd2795d440ec6d7fe22d232"
+      "oid": "57c3363efbae06f346e439dd590fe186f97f53fd"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp-repack.h",
@@ -1307,13 +1346,13 @@
       "path": "ggml/src/ggml-hexagon/htp/CMakeLists.txt",
       "overlay_path": "ggml/src/ggml-hexagon/htp/CMakeLists.txt",
       "mode": "100644",
-      "oid": "029f9df990101f04e36ac2059e1312b81b00ea99"
+      "oid": "9a3879a394502f7cffb83688c458e47842afed31"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/allreduce-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/allreduce-ops.c",
       "mode": "100644",
-      "oid": "1b95917ae0e7efc0cf0b931fd2cb71e372d72fc0"
+      "oid": "8af3b1e8fca338ed47084f3054c1fa7f77268539"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/allreduce-ops.h",
@@ -1325,55 +1364,67 @@
       "path": "ggml/src/ggml-hexagon/htp/argsort-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/argsort-ops.c",
       "mode": "100644",
-      "oid": "af260595494b8227199d8940355a80992a6e9568"
+      "oid": "d8560e5aec956cb4813e89d402e0d9abc1077606"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/argsort-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/argsort-ops.h",
       "mode": "100644",
-      "oid": "d1cb8087b5840d5e650e15888aee89074b69160e"
+      "oid": "5cc4f27111ae4d3626c9fa807ce536fc54c4d67c"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/binary-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/binary-ops.c",
       "mode": "100644",
-      "oid": "a5951556b1315aa1beb387eb6bb9fcad7c8f6f97"
+      "oid": "65982e524cc5dee0fd3c6cf07779957e6289382b"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/binary-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/binary-ops.h",
       "mode": "100644",
-      "oid": "6f849396ce45c403c38a69d374cc4fdefd4e81fd"
+      "oid": "b6706db05752f896ce37595cac85c7ed9f5b7d2a"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/concat-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/concat-ops.c",
       "mode": "100644",
-      "oid": "a374a8fd602032b803fa489e272e607edf874669"
+      "oid": "ba24f81f998f268d6669eaf46beea0cc45093769"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/concat-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/concat-ops.h",
       "mode": "100644",
-      "oid": "580fe0e15c6b11bd34e413401b0b36851321aeea"
+      "oid": "228cd81bb1bf9405879f056e81c893604a50d4e9"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/conv2d-dw-ops.c",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/conv2d-dw-ops.c",
+      "mode": "100644",
+      "oid": "7b8411f7fc0032d57c1287fa4ab27756855af66a"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/conv2d-dw-ops.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/conv2d-dw-ops.h",
+      "mode": "100644",
+      "oid": "6b7edad4d8977d48995a7017f20ef6a35915b666"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/conv2d-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/conv2d-ops.c",
       "mode": "100644",
-      "oid": "4a8b9f0602b0b4e1a31fb159ea8c6ecda617a185"
+      "oid": "daf3dc57c8fbee155e4f7a2ea6b1fea0016403d9"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/conv2d-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/conv2d-ops.h",
       "mode": "100644",
-      "oid": "29dfa812fa548b54278cc376f2f6f6c3cf4ee8eb"
+      "oid": "340b2057ce68022c3392cf27cdac7d348fcdb099"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/cpy-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/cpy-ops.c",
       "mode": "100644",
-      "oid": "cdf4d8ec62eb3a61dfdc964012524b6eeb066fa9"
+      "oid": "b337414a422f1176d26775ffb24def82ba29a776"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/cpy-ops.h",
@@ -1385,31 +1436,49 @@
       "path": "ggml/src/ggml-hexagon/htp/cumsum-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/cumsum-ops.c",
       "mode": "100644",
-      "oid": "292a054550ae384a052488dbbf8ea3da15c312aa"
+      "oid": "08be5134b4c797ee90dd55c92c8b5f423cd0cafa"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/cumsum-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/cumsum-ops.h",
       "mode": "100644",
-      "oid": "48f4053ed49c3423f6874f76e83e9e30c4055716"
+      "oid": "457357eeb69527329c38748d5c0d569a4e75c79c"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/diag-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/diag-ops.c",
       "mode": "100644",
-      "oid": "ea1a50316d66bbf40044691a4acabefac6479bb8"
+      "oid": "1f1aae281bc75a5362fd79931a92b3b42e89f91e"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/diag-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/diag-ops.h",
       "mode": "100644",
-      "oid": "609a061c510873816ab7b9d53e43f24a4df54301"
+      "oid": "ac7cd7cb667e3dcecb70b6a95415fa5144a52818"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/dma-pipeline.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/dma-pipeline.h",
+      "mode": "100644",
+      "oid": "ea898148cddce7eaa69cf7332265e76997d43156"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/dma-proxy.c",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/dma-proxy.c",
+      "mode": "100644",
+      "oid": "b28bb100ce16ab364440411c3bb180c12da250d2"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/dma-proxy.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/dma-proxy.h",
+      "mode": "100644",
+      "oid": "1e276cdcfb37aa86fa3a1834e0d6b47eec11ee51"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/dma-queue.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/dma-queue.c",
       "mode": "100644",
-      "oid": "11d52a919ac57ec1b510a404e5148de35dd84eb6"
+      "oid": "f8bd1ec227e72e004f2841d243d6d5db69853c1e"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/dma-queue.h",
@@ -1421,7 +1490,7 @@
       "path": "ggml/src/ggml-hexagon/htp/dsv4-hc-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/dsv4-hc-ops.c",
       "mode": "100644",
-      "oid": "b7123923caa7318c785585210fbc25d84ed384f6"
+      "oid": "841f9ef166323242e72c6eff234a8c453c8a62ab"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/dsv4-hc-ops.h",
@@ -1433,67 +1502,67 @@
       "path": "ggml/src/ggml-hexagon/htp/fill-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/fill-ops.c",
       "mode": "100644",
-      "oid": "62026306304fd310029640bc45bb36110c1a9a33"
+      "oid": "de024492b2c2a067797809a65cddc8dc9a3be296"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/fill-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/fill-ops.h",
       "mode": "100644",
-      "oid": "06fe082092b0fe33f28bf299e937e16e0bcce47b"
+      "oid": "b19f23e1f17eda43f1c1f6aa79c4e8102e7de6fc"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/flash-attn-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/flash-attn-ops.c",
       "mode": "100644",
-      "oid": "6506f28fc7d2fc4d4253ff430ba5966c7472a2b7"
+      "oid": "3098bd2bda3c4b8c3d75552ff52efb46746d22bf"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/flash-attn-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/flash-attn-ops.h",
       "mode": "100644",
-      "oid": "70cf3e41aa234483d74538dc2b2e54cad7c3ac6b"
+      "oid": "32f15dde2daae6aab33fdbcfc0397281967b0eab"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c",
       "mode": "100644",
-      "oid": "0280f99a4af4df73f29cc9ee28775e5700c50b59"
+      "oid": "0f6324750628f73e81fd76a626264540e7f24920"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h",
       "mode": "100644",
-      "oid": "aff1eb645b5b04357c79eab5f0d104559324adf5"
+      "oid": "930881c178e5c8397b3eec3b6f6fa0923ec7a3fe"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/gather-rows.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/gather-rows.c",
       "mode": "100644",
-      "oid": "9954a0d4da0269bcfdce752022e3ee59f78f4a07"
+      "oid": "0eed9a5109a51968bcc48939297936ee73c3b4fb"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/gather-rows.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/gather-rows.h",
       "mode": "100644",
-      "oid": "9ca215ac3864ada30b30e9c181bbdf2b450c76b9"
+      "oid": "4f360865203b42bb8c1c28abe102d1086a739548"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/get-rows-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/get-rows-ops.c",
       "mode": "100644",
-      "oid": "83e85f0052438b9bb831cb6dd43e8609cf3d8e26"
+      "oid": "7ab526b186d7ec5ef7234659f302940e72e03f1f"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/get-rows-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/get-rows-ops.h",
       "mode": "100644",
-      "oid": "986966f11f11c089d2a74c0b15e827ba1e7e66a8"
+      "oid": "3c724d98146e499edd64c9a3ddb9d6cbee7b231e"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/glu-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/glu-ops.c",
       "mode": "100644",
-      "oid": "223c1829f2320080eb125a0509f341fb271cd7df"
+      "oid": "cecc0e538cc0d3f693265f182be4fab4f2a39d34"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/glu-ops.h",
@@ -1505,55 +1574,79 @@
       "path": "ggml/src/ggml-hexagon/htp/hex-utils.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/hex-utils.h",
       "mode": "100644",
-      "oid": "cb3093dece4879f5d56380f3a0305efd3a02fbd1"
+      "oid": "af3a938ac2662dc49329655e7a242c291640c66a"
     },
     {
-      "path": "ggml/src/ggml-hexagon/htp/hmx-mm-kernels-tiled.h",
-      "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-mm-kernels-tiled.h",
+      "path": "ggml/src/ggml-hexagon/htp/hmx-fa-kernels.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-fa-kernels.h",
       "mode": "100644",
-      "oid": "37c529647ab9d81f6da3676733855324d185b2c7"
+      "oid": "3f061c0b6409d77197462af474abfba676479e12"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hmx-fa-w8a8-kernels.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-fa-w8a8-kernels.h",
+      "mode": "100644",
+      "oid": "3e398faf328e88c0940f310809378a360f4d9c86"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hmx-int-utils.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-int-utils.h",
+      "mode": "100644",
+      "oid": "d291799651509213bc597c1fc07e05e37441475e"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hmx-mm-kernels-tiled-fp.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-mm-kernels-tiled-fp.h",
+      "mode": "100644",
+      "oid": "49d864bee7eeb17e0368205270427cc96ebcea1a"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hmx-mm-kernels-tiled-int.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-mm-kernels-tiled-int.h",
+      "mode": "100644",
+      "oid": "1d084b6f50d6070afb4ce1ab3bb0b67285af6b4a"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/hmx-queue.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-queue.c",
       "mode": "100644",
-      "oid": "e40a28bed74ea432b21e088a4e1d055ebd7c8deb"
+      "oid": "92dd3b360c81f420ddd9622004a2993d25b44d30"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/hmx-queue.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-queue.h",
       "mode": "100644",
-      "oid": "efefb1455b4878da965b4ff24bda7483ad5e7ca5"
+      "oid": "fb9c5ab53d3cba1e541905b6c6f82b362923a84a"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hmx-utils.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hmx-utils.h",
+      "mode": "100644",
+      "oid": "2a64bd4428ce1e337edf22f3b661ad4b60455712"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/htp-ctx.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/htp-ctx.h",
       "mode": "100644",
-      "oid": "27b56ff0be10ff51fcaa68708110903050897c26"
-    },
-    {
-      "path": "ggml/src/ggml-hexagon/htp/htp-dcache.c",
-      "overlay_path": "ggml/src/ggml-hexagon/htp/htp-dcache.c",
-      "mode": "100644",
-      "oid": "52fc8e4038640681c815db8e0d66fc5e86e4db6c"
-    },
-    {
-      "path": "ggml/src/ggml-hexagon/htp/htp-dcache.h",
-      "overlay_path": "ggml/src/ggml-hexagon/htp/htp-dcache.h",
-      "mode": "100644",
-      "oid": "c1c37573ceb0c571b62edc76d357e7e900c0389e"
+      "oid": "b514f633e59a40265ec1306dd1af46d66f5d2f9c"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/htp-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/htp-ops.h",
       "mode": "100644",
-      "oid": "2cb49c0a8f4677290ca076bb079b0533199ef3f7"
+      "oid": "25a2b64592c166a0a3aa3e9714f18789978ef3bc"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/htp-tensor.c",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/htp-tensor.c",
+      "mode": "100644",
+      "oid": "eceaa270abd8836d8ec5e74a0a7b2a2f91198571"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/htp-tensor.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/htp-tensor.h",
       "mode": "100644",
-      "oid": "2f9a4b129125392f74d75aade1abb1feddefb03c"
+      "oid": "23122959d12cfe9f4d54ba3d46aa00ff80234e14"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/htp-thread.h",
@@ -1568,40 +1661,88 @@
       "oid": "66bd9110d65c819a4d81b7f2b67a1ed82ba9da4b"
     },
     {
+      "path": "ggml/src/ggml-hexagon/htp/htp-vtcm.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/htp-vtcm.h",
+      "mode": "100644",
+      "oid": "f17fde80d4e756e28f0584863897dc37504055b4"
+    },
+    {
       "path": "ggml/src/ggml-hexagon/htp/htp_iface.idl",
       "overlay_path": "ggml/src/ggml-hexagon/htp/htp_iface.idl",
       "mode": "100644",
       "oid": "6e3390ba198225e5ef04cc819ba2a217e2e3461f"
     },
     {
+      "path": "ggml/src/ggml-hexagon/htp/hvx-base.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-base.h",
+      "mode": "100644",
+      "oid": "50065cf9009ede4969d4af3835908425d2e1fb49"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hvx-copy.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-copy.h",
+      "mode": "100644",
+      "oid": "88ec73cd5c8b1feca0f35ab5aa000a9f5c95be17"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hvx-dump.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-dump.h",
+      "mode": "100644",
+      "oid": "684387d984531befe8cefc6b1ef741b68a1d75ee"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hvx-exp.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-exp.h",
+      "mode": "100644",
+      "oid": "b69534a744ea34b523d87280967b1dc8b14e0545"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hvx-inverse.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-inverse.h",
+      "mode": "100644",
+      "oid": "312881b3d2f0b02b55b044b332a8ff846398e848"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hvx-mm-kernels-float.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-mm-kernels-float.h",
+      "mode": "100644",
+      "oid": "53799b30aa2f9ce32787525b968a45d62a4a4787"
+    },
+    {
       "path": "ggml/src/ggml-hexagon/htp/hvx-mm-kernels-tiled.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-mm-kernels-tiled.h",
       "mode": "100644",
-      "oid": "e39ca336b417e747fa16d913ff9587dd3addfcdc"
+      "oid": "1b4784665293deb90b4cfcde9e43ad39641fd66a"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/hvx-norm.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-norm.h",
       "mode": "100644",
-      "oid": "5d13acc872e5523f3126bd6379c3f12376a2202a"
+      "oid": "4f6011cc1ea57a19e206869a200db3537b8bf9c6"
+    },
+    {
+      "path": "ggml/src/ggml-hexagon/htp/hvx-quant.h",
+      "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-quant.h",
+      "mode": "100644",
+      "oid": "358ece4e86a0c10c2c2a4d39a51d2030e9b603c6"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/hvx-sigmoid.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/hvx-sigmoid.h",
       "mode": "100644",
-      "oid": "3f253a0b0325cd62c9c0ee35154fc9dbb3804daf"
+      "oid": "c34583d7c1c56c122ebca5d399b17f6df8aa745f"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/im2col-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/im2col-ops.c",
       "mode": "100644",
-      "oid": "fe7475464d7a112750f87b282260c5d0315bebf1"
+      "oid": "f7046001a0f0c5528759552a5bff43b470a2d867"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/im2col-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/im2col-ops.h",
       "mode": "100644",
-      "oid": "23497d01d28ee3700b9ae0001f8fca3cbff48b45"
+      "oid": "d845f6cf1a2811e28c8c35004aa7d4307a2c3494"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/iq2xxs-tables.h",
@@ -1613,145 +1754,145 @@
       "path": "ggml/src/ggml-hexagon/htp/lightning-indexer-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/lightning-indexer-ops.c",
       "mode": "100644",
-      "oid": "8f51930693df4d92f3626d8e00a366abd054c707"
+      "oid": "d91dd92e6fd42a342899a9d4857847a2b2e7a22b"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/lightning-indexer-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/lightning-indexer-ops.h",
       "mode": "100644",
-      "oid": "14b3503f6e6d9dabf111893835c34e2370da99ef"
+      "oid": "4ed5bb5c7b1dc8f4704d6830b70ab38b38658e43"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/main.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/main.c",
       "mode": "100644",
-      "oid": "3124bdc566f4f4600141c9b4442ce74acb13e127"
+      "oid": "304ab95b3452d87e0c5672a14eba73c81745f916"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/matmul-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/matmul-ops.c",
       "mode": "100644",
-      "oid": "5ca573d25780608bcb0d66b71a7dea0a672afcf7"
+      "oid": "691f17c5d44a544b05714a43111c7e5365581f1e"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/matmul-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/matmul-ops.h",
       "mode": "100644",
-      "oid": "8ce026bae0635a3bdf094b6579bf4e9996b403eb"
+      "oid": "122527c7c89ba6930dc16739da362cbbadabdc0d"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/pad-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/pad-ops.c",
       "mode": "100644",
-      "oid": "b77e95a902bb78f9c4d2569b9d99d864060a1cf0"
+      "oid": "61db555a9ff6d90d1c42a6da36f811072053a69c"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/pad-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/pad-ops.h",
       "mode": "100644",
-      "oid": "15357e5f67ded8ee65135703171ea45e935b082f"
+      "oid": "da0404f96cc7994a91a5536e2c49498bd5c617f1"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/pool-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/pool-ops.c",
       "mode": "100644",
-      "oid": "12cd8ea90bf820a298390c916914abff3f078fdb"
+      "oid": "55bf27416f50eeb9e919faa6d1408a3cf250a11a"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/pool-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/pool-ops.h",
       "mode": "100644",
-      "oid": "e113bb9dd30d74461480d7ccdc9678ca32e2348d"
+      "oid": "1e379bef50e052de979c4f3648daffd7bfecbc62"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/repeat-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/repeat-ops.c",
       "mode": "100644",
-      "oid": "a9e4d5c8636fc40a013e8b2334279402196b33b1"
+      "oid": "43326232bf4bdad297396dd75d04341370dbc104"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/repeat-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/repeat-ops.h",
       "mode": "100644",
-      "oid": "1561994d49dbda7d00ed6d5cb000b619d3b456a2"
+      "oid": "7fcb494701480c07f57a31f6881f3bf8dd4e7824"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/roll-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/roll-ops.c",
       "mode": "100644",
-      "oid": "aa7a0ad4b7542fb219547681009a993718dcddcd"
+      "oid": "6279985baa0beab0c80a5489ea1e1a9923597fa2"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/roll-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/roll-ops.h",
       "mode": "100644",
-      "oid": "f98fb8ea90747f9458bf5e2178a8148478b6e5e4"
+      "oid": "8774aee972fe8674ff59dcc4f67006848f2f90e1"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/rope-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/rope-ops.c",
       "mode": "100644",
-      "oid": "1c73de10b50fbcdd0c4c3a92fe89877c57dfd8a6"
+      "oid": "b6924ee6eb3559f4fabf534eabbceaeca9d6857f"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/rope-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/rope-ops.h",
       "mode": "100644",
-      "oid": "a21b85c0600cd9a390c1b41b1a42b9ae76008a6c"
+      "oid": "d5418d214b972513141c6ce1ccaf04122ef36523"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/set-rows-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/set-rows-ops.c",
       "mode": "100644",
-      "oid": "add91408fe5e2953b234a671bf58fcf25d095b23"
+      "oid": "ec6db870b5fc8f44d9afe13bbe45cf42bf4a451a"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/set-rows-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/set-rows-ops.h",
       "mode": "100644",
-      "oid": "85086b08ef6a4bca2eeae4c26502361cf10e41f5"
+      "oid": "b693606d4253cf8b54b80ff209c4082aa0a32106"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/softmax-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/softmax-ops.c",
       "mode": "100644",
-      "oid": "22aebcd5e650f397bf958ecf0290c9453c36aad6"
+      "oid": "44293de0651ac1eb8bc888568507a09123b4877f"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/softmax-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/softmax-ops.h",
       "mode": "100644",
-      "oid": "9e5f9c759f510d86c56b389142b2c8c18e293fcd"
+      "oid": "3ca9ff3152eda39954abeff331ea064a35147e56"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/solve-tri-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/solve-tri-ops.c",
       "mode": "100644",
-      "oid": "73eff927edffeca65328f583de8d105558bf1840"
+      "oid": "082db4043c7bd1388a93c922bfb9df0159b3f58d"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/solve-tri-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/solve-tri-ops.h",
       "mode": "100644",
-      "oid": "6a46cfdc414ded8fbe895c0e234d6b08b59906d6"
+      "oid": "965545ad63593f20bbfa648786b8d426cbb8cfe1"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/ssm-conv.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/ssm-conv.c",
       "mode": "100644",
-      "oid": "d75304fef11d5271decedf8b976a5aa190dd0328"
+      "oid": "a7a511ba7f0a135fddf2c1b39245c5f4a78f526b"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/ssm-conv.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/ssm-conv.h",
       "mode": "100644",
-      "oid": "7c3f3041ffdf5bdbe7e16cef610b15afcc6c9e0b"
+      "oid": "97a49c59f82ed44ce93b267266142a499dc7a04a"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/ssm-scan-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/ssm-scan-ops.c",
       "mode": "100644",
-      "oid": "6ba2d4112dda1131b50472b1121bff48709e249a"
+      "oid": "65892572c1c4f6fee036fb4d1312e7d1faed0bcf"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/ssm-scan-ops.h",
@@ -1763,19 +1904,19 @@
       "path": "ggml/src/ggml-hexagon/htp/sum-rows-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/sum-rows-ops.c",
       "mode": "100644",
-      "oid": "b3f8a70909024e4da577562ff273172dced6de87"
+      "oid": "c226c1cea0f7c4b365d871244b9d8c582f600c73"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/sum-rows-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/sum-rows-ops.h",
       "mode": "100644",
-      "oid": "0b8acf030b0a5720d0ead19182bf3e5b6b877d8c"
+      "oid": "c8c3bfdf06a3c5bbf34055ea071d4122db12ec77"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/timestep-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/timestep-ops.c",
       "mode": "100644",
-      "oid": "28451e38b06dc85d9b88acb0eab229c6e2c47526"
+      "oid": "4835df3bbcfe10bff2f491f7e8631aabed54b460"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/timestep-ops.h",
@@ -1787,7 +1928,7 @@
       "path": "ggml/src/ggml-hexagon/htp/top-k-mask-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/top-k-mask-ops.c",
       "mode": "100644",
-      "oid": "78f4a542dd74fb46a11f0e7257053097c11d68a7"
+      "oid": "419d28c49a1f62f23fc8155a57963fda1f9b9a6e"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/top-k-mask-ops.h",
@@ -1799,37 +1940,37 @@
       "path": "ggml/src/ggml-hexagon/htp/unary-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/unary-ops.c",
       "mode": "100644",
-      "oid": "19ade22f376b57a4a348398955e9c2580fa67c7a"
+      "oid": "258cafaff94b1a8b57864bf3fc64e4eea7f5bec1"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/unary-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/unary-ops.h",
       "mode": "100644",
-      "oid": "e03b2ac73fac8d050e3243cbae8f137a71869914"
+      "oid": "da11e3d769eac94749c7a731ab1578ff8a8be010"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/upscale-ops.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/upscale-ops.c",
       "mode": "100644",
-      "oid": "59ab7914ad62ee97127886ac90bc997f838367a8"
+      "oid": "fe68a70d7c0e8811aa7201a2149f431b59706a5c"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/upscale-ops.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/upscale-ops.h",
       "mode": "100644",
-      "oid": "592bf7f000a89ed4b348f4d07d165b21dd253200"
+      "oid": "b98d6cadb43fa2b250137ca0f0d14daf995a1664"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/work-queue.c",
       "overlay_path": "ggml/src/ggml-hexagon/htp/work-queue.c",
       "mode": "100644",
-      "oid": "5d274274a5e75fdaf234b465c4d0975805fee05a"
+      "oid": "9839e10239bff390dcea9013e8a700cd2c05805f"
     },
     {
       "path": "ggml/src/ggml-hexagon/htp/work-queue.h",
       "overlay_path": "ggml/src/ggml-hexagon/htp/work-queue.h",
       "mode": "100644",
-      "oid": "446b72c4602659d7d9e12f7a437661fb78129f0a"
+      "oid": "bc5e4a3d6bd3259c6dab4dba7f071760a4c921dd"
     },
     {
       "path": "ggml/src/ggml-hip/CMakeLists.txt",
@@ -1901,7 +2042,7 @@
       "path": "ggml/src/ggml-metal/ggml-metal.cpp",
       "overlay_path": "ggml/src/ggml-metal/ggml-metal.cpp",
       "mode": "100644",
-      "oid": "c26c82b4801945b0489679465796ab644f1e1ae8"
+      "oid": "12f714ae2f913d3f0edce3d452e77bcc7b1aa2ad"
     },
     {
       "path": "ggml/src/ggml-metal/kernels/argsort.metal",
@@ -1973,7 +2114,7 @@
       "path": "ggml/src/ggml-opencl/ggml-opencl.cpp",
       "overlay_path": "ggml/src/ggml-opencl/ggml-opencl.cpp",
       "mode": "100644",
-      "oid": "514620ae048f3b00a7ddba626b55c2d8b4134873"
+      "oid": "1ce9344dc512b21e2556181fb90bdaf3eff2e906"
     },
     {
       "path": "ggml/src/ggml-openvino/CMakeLists.txt",
@@ -2453,7 +2594,7 @@
       "path": "ggml/src/ggml-rpc/ggml-rpc.cpp",
       "overlay_path": "ggml/src/ggml-rpc/ggml-rpc.cpp",
       "mode": "100644",
-      "oid": "462f7005673fef95d0f9861c8af4a0e3813ba8d9"
+      "oid": "387a5ad04342fac189da36d317f406c8a41cb1f8"
     },
     {
       "path": "ggml/src/ggml-sycl/CMakeLists.txt",
@@ -2591,7 +2732,7 @@
       "path": "ggml/src/ggml-sycl/ggml-sycl.cpp",
       "overlay_path": "ggml/src/ggml-sycl/ggml-sycl.cpp",
       "mode": "100644",
-      "oid": "c13a94e80fc0d51ef2d722b8dd38a283ada977b5"
+      "oid": "aebccd6deb9c7681df38d86ea7f0adf251c3fe8f"
     },
     {
       "path": "ggml/src/ggml-sycl/mmvq.cpp",
@@ -2735,7 +2876,7 @@
       "path": "ggml/src/ggml-vulkan/ggml-vulkan.cpp",
       "overlay_path": "ggml/src/ggml-vulkan/ggml-vulkan.cpp",
       "mode": "100644",
-      "oid": "e8db054360e977c466216eb235a8315227ee3030"
+      "oid": "a9e83d56f3cc4462b821ec1dd1757da7e3481e22"
     },
     {
       "path": "ggml/src/ggml-vulkan/vulkan-shaders/copy_to_quant.comp",
@@ -2861,13 +3002,19 @@
       "path": "ggml/src/ggml-webgpu/ggml-webgpu.cpp",
       "overlay_path": "ggml/src/ggml-webgpu/ggml-webgpu.cpp",
       "mode": "100644",
-      "oid": "817c0949c29994d50e0d7661104ca810c434b7e0"
+      "oid": "c351fc6b8fa3353efd16a56d4ee766acea2c5444"
     },
     {
       "path": "ggml/src/ggml-zdnn/ggml-zdnn.cpp",
       "overlay_path": "ggml/src/ggml-zdnn/ggml-zdnn.cpp",
       "mode": "100644",
-      "oid": "b3536ee28ca4056df4f22d4001a3c95a38c0a83f"
+      "oid": "b5ac896a2ee6e8ded8d123bfc7bf9ede6c752abd"
+    },
+    {
+      "path": "ggml/src/ggml-zendnn/ggml-zendnn.cpp",
+      "overlay_path": "ggml/src/ggml-zendnn/ggml-zendnn.cpp",
+      "mode": "100644",
+      "oid": "8fda1f5ca533fb1213f97a1347cdcd8df17dbdcb"
     },
     {
       "path": "ggml/src/ggml.c",
@@ -2951,13 +3098,13 @@
       "path": "scripts/snapdragon/ggml-hexagon-trace.py",
       "overlay_path": "scripts/snapdragon/ggml-hexagon-trace.py",
       "mode": "100755",
-      "oid": "308591b83f8080876df5da2c73ff4254b09f3474"
+      "oid": "b9cae66fb37f621154f510528a27477f85f7630c"
     },
     {
       "path": "scripts/snapdragon/run.py",
       "overlay_path": "scripts/snapdragon/run.py",
       "mode": "100755",
-      "oid": "91b39a3f7473c8ef31a4e886b3c1213f1e60ebe8"
+      "oid": "88b70ef96c79c7a419fa35010ae978f2382903ee"
     },
     {
       "path": "scripts/ui-assets.cmake",
@@ -3191,7 +3338,7 @@
       "path": "tests/test-backend-ops.cpp",
       "overlay_path": "tests/test-backend-ops.cpp",
       "mode": "100644",
-      "oid": "4a244a3d7c3800ba4e56d4242a408a317db86b8b"
+      "oid": "1801e2ac8d386b39a2c2ffb8765d83002a80fa0b"
     },
     {
       "path": "tests/test-backend-tensor.cpp",
