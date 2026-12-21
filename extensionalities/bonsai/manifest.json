@@ -2,11 +2,11 @@
   "schema": "alpaca.bonsai-overlay/v1",
   "upstream_repo": "PrismML-Eng/llama.cpp",
   "upstream_branch": "prism",
-  "prism_commit": "cefef7c9d1415814ef2d00ca721ee1b8a6984d55",
-  "prism_tree": "7058bc3f4047247baa320a568e5d8e34ae0f1ac9",
+  "prism_commit": "38ae4abd37dece6f67bb98e1a7fca0bf1778461d",
+  "prism_tree": "2b43b44fb992b20af6acde2bf97c620fe0eac379",
   "ggml_merge_base": "d854d98bae598388ecea1ed84396587e5edc326d",
   "ggml_merge_base_tree": "a310acdb5ad80bbf04342ad8790742a1d102a4a2",
-  "overlay_file_count": 595,
+  "overlay_file_count": 602,
   "deleted_file_count": 11,
   "deleted_paths": [
     ".github/labeler.yml",
@@ -50,7 +50,7 @@
       "path": ".github/workflows/release-prism.yml",
       "overlay_path": ".github/workflows/release-prism.yml",
       "mode": "100644",
-      "oid": "df3927b33231176957391ee251f9b013bd32eafc"
+      "oid": "8aa46b39a56b8ec7d5cc826c2a9cfffbc261fbe8"
     },
     {
       "path": ".github/workflows/release.yml",
@@ -62,7 +62,7 @@
       "path": ".github/workflows/server.yml",
       "overlay_path": ".github/workflows/server.yml",
       "mode": "100644",
-      "oid": "e1a5b0510340ac758797c39f06feb0d7ab81d9e7"
+      "oid": "1465d2cd5028301ef8dd466a25f8f775fc44433c"
     },
     {
       "path": "AGENTS.md",
@@ -452,7 +452,13 @@
       "path": "ggml/src/ggml-cpu/amx/amx.cpp",
       "overlay_path": "ggml/src/ggml-cpu/amx/amx.cpp",
       "mode": "100644",
-      "oid": "554a2066a75ca6893e4d9369ade030e34a56b902"
+      "oid": "8e3618a288f3415b2e085be5fd6528b01d4e6523"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/amx/mmq.cpp",
+      "overlay_path": "ggml/src/ggml-cpu/amx/mmq.cpp",
+      "mode": "100644",
+      "oid": "b4297906c9fd3bcdb1a9a77c05f785cd702e8205"
     },
     {
       "path": "ggml/src/ggml-cpu/arch-fallback.h",
@@ -500,7 +506,7 @@
       "path": "ggml/src/ggml-cpu/ggml-cpu.c",
       "overlay_path": "ggml/src/ggml-cpu/ggml-cpu.c",
       "mode": "100644",
-      "oid": "10871fe7b5ad19a14c0ee655a7f2c81b86d3e272"
+      "oid": "c9983a7d2d7ac56171e92ea4d376307350995278"
     },
     {
       "path": "ggml/src/ggml-cpu/ggml-cpu.cpp",
@@ -518,7 +524,7 @@
       "path": "ggml/src/ggml-cpu/ops.cpp",
       "overlay_path": "ggml/src/ggml-cpu/ops.cpp",
       "mode": "100644",
-      "oid": "430006049a64192ba00b51639074dd0642c8218c"
+      "oid": "93cc9639f922c156cc7a23a2a4a05a9d85d4553b"
     },
     {
       "path": "ggml/src/ggml-cpu/ops.h",
@@ -561,6 +567,12 @@
       "overlay_path": "ggml/src/ggml-cpu/spacemit/ime.cpp",
       "mode": "100644",
       "oid": "0683ff881742eb6527ce94e36ba1260c67438820"
+    },
+    {
+      "path": "ggml/src/ggml-cpu/vec.h",
+      "overlay_path": "ggml/src/ggml-cpu/vec.h",
+      "mode": "100644",
+      "oid": "dbe541c09fc263aa046d3313e80888b6690f9b34"
     },
     {
       "path": "ggml/src/ggml-cuda/CMakeLists.txt",
@@ -3065,6 +3077,24 @@
       "oid": "a3a4edaafa7733e98035193d8b92003796682e2a"
     },
     {
+      "path": "intel/AGENTS.md",
+      "overlay_path": "intel/AGENTS.md",
+      "mode": "100644",
+      "oid": "1a4a333e6583e1ce88771e7e529912dd3d90b50d"
+    },
+    {
+      "path": "intel/run.ps1",
+      "overlay_path": "intel/run.ps1",
+      "mode": "100644",
+      "oid": "f99e57dc4abfa66e73d2bfa1951ec250dfed7d99"
+    },
+    {
+      "path": "intel/run.sh",
+      "overlay_path": "intel/run.sh",
+      "mode": "100644",
+      "oid": "0b1b77ecae6cc75e9a60b17bc434f6077e8535c0"
+    },
+    {
       "path": "licenses/yukon-cudafast",
       "overlay_path": "licenses/yukon-cudafast",
       "mode": "100644",
@@ -3269,6 +3299,18 @@
       "oid": "c8e3bd972ead42e3601c44ddb5e889681f033891"
     },
     {
+      "path": "src/llama-vocab.cpp",
+      "overlay_path": "src/llama-vocab.cpp",
+      "mode": "100644",
+      "oid": "2e6528fe47b764daf66c617a3ba6c0d7f33d734c"
+    },
+    {
+      "path": "src/llama-vocab.h",
+      "overlay_path": "src/llama-vocab.h",
+      "mode": "100644",
+      "oid": "3d45649f76ce3bf4704127358db8b0220869da76"
+    },
+    {
       "path": "src/models/delta-net-base.cpp",
       "overlay_path": "src/models/delta-net-base.cpp",
       "mode": "100644",
@@ -3338,7 +3380,7 @@
       "path": "tests/test-backend-ops.cpp",
       "overlay_path": "tests/test-backend-ops.cpp",
       "mode": "100644",
-      "oid": "1801e2ac8d386b39a2c2ffb8765d83002a80fa0b"
+      "oid": "920f7b485ebb97b35e9f4c5904de1675850b389e"
     },
     {
       "path": "tests/test-backend-tensor.cpp",
